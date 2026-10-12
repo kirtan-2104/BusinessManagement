@@ -67,13 +67,34 @@ import { AuthService } from '../core/services/auth.service';
         </a>
       </div>
 
+      @if (canViewPurchases() || canViewPayments()) {
+        <div class="sidebar-section">
+          <span class="section-label">Procurement & Payables</span>
+          @if (canViewPurchases()) {
+            <a routerLink="/procurement/orders" routerLinkActive="active" class="nav-item" id="nav-purchase-orders">
+              <span class="nav-icon">🛒</span>
+              <span class="nav-text">Purchase Orders</span>
+            </a>
+            <a routerLink="/procurement/receipts" routerLinkActive="active" class="nav-item" id="nav-goods-receipts">
+              <span class="nav-icon">📥</span>
+              <span class="nav-text">Goods Receipts (GRN)</span>
+            </a>
+            <a routerLink="/procurement/bills" routerLinkActive="active" class="nav-item" id="nav-purchase-bills">
+              <span class="nav-icon">🧾</span>
+              <span class="nav-text">Vendor Bills</span>
+            </a>
+          }
+          @if (canViewPayments()) {
+            <a routerLink="/procurement/payments" routerLinkActive="active" class="nav-item" id="nav-supplier-payments">
+              <span class="nav-icon">💳</span>
+              <span class="nav-text">Disbursements</span>
+            </a>
+          }
+        </div>
+      }
+
       <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
-        <div class="nav-item disabled">
-          <span class="nav-icon">🛒</span>
-          <span class="nav-text">Procurement</span>
-          <span class="tag-upcoming">Phase 5</span>
-        </div>
         <div class="nav-item disabled">
           <span class="nav-icon">🏭</span>
           <span class="nav-text">Inventory Ledger</span>
@@ -175,4 +196,6 @@ export class SidebarComponent {
   readonly canManageRoles = computed(() => this.authService.hasPermission('ROLE_MANAGE'));
   readonly canViewProducts = computed(() => this.authService.hasPermission('PRODUCT_VIEW'));
   readonly canViewParties = computed(() => this.authService.hasPermission('PARTY_VIEW'));
+  readonly canViewPurchases = computed(() => this.authService.hasPermission('PURCHASE_VIEW'));
+  readonly canViewPayments = computed(() => this.authService.hasPermission('PAYMENT_VIEW'));
 }

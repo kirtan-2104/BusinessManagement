@@ -1,7 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Platform\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

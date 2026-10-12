@@ -3,8 +3,15 @@ using System.Text.Json;
 using BusinessManagement.Api.Authorization;
 using BusinessManagement.Api.Infrastructure;
 using BusinessManagement.Api.Middleware;
+using BusinessManagement.Finance.Tax;
+using BusinessManagement.Modules.Inventory;
+using BusinessManagement.Modules.Inventory.Persistence;
 using BusinessManagement.Modules.MasterData;
 using BusinessManagement.Modules.MasterData.Persistence;
+using BusinessManagement.Modules.Payment;
+using BusinessManagement.Modules.Payment.Persistence;
+using BusinessManagement.Modules.Purchase;
+using BusinessManagement.Modules.Purchase.Persistence;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Identity;
 using BusinessManagement.Platform.Identity.Persistence;
@@ -38,11 +45,21 @@ builder.Services.AddDbContext<AuditDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<MasterDataDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<InventoryDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<PurchaseDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<PaymentDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
 builder.Services.AddTenancyPlatform();
 builder.Services.AddMasterDataServices();
+builder.Services.AddTaxServices();
+builder.Services.AddInventoryServices();
+builder.Services.AddPurchaseServices();
+builder.Services.AddPaymentServices();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

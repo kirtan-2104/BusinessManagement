@@ -19,6 +19,9 @@ public abstract class ApiController : ControllerBase
     protected ActionResult<ApiResponse<T>> OkResponse<T>(T data, PaginationMeta? meta = null) =>
         Ok(ApiResponse<T>.Ok(data, meta));
 
+    protected ActionResult<ApiResponse<T>> CreatedResponse<T>(string uri, T data) =>
+        Created(uri, ApiResponse<T>.Ok(data));
+
     protected ActionResult<ApiResponse<IReadOnlyList<T>>> PagedResponse<T>(PagedResult<T> pagedResult) =>
         Ok(ApiResponse<IReadOnlyList<T>>.Ok(pagedResult.Items, pagedResult.ToMeta()));
 

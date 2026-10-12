@@ -24,5 +24,9 @@
     <ProjectReference Include="..\..\src\Backend\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
     <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Finance\BusinessManagement.Finance.Tax\BusinessManagement.Finance.Tax.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Inventory\BusinessManagement.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Payment\BusinessManagement.Modules.Payment.csproj" />
   </ItemGroup>
 </Project>

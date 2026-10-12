@@ -54,6 +54,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/master-data/locations.component').then(m => m.LocationsComponent)
   },
   {
+    path: 'procurement/orders',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PURCHASE_VIEW' },
+    loadComponent: () => import('./features/procurement/orders.component').then(m => m.PurchaseOrdersComponent)
+  },
+  {
+    path: 'procurement/receipts',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PURCHASE_VIEW' },
+    loadComponent: () => import('./features/procurement/receipts.component').then(m => m.GoodsReceiptsComponent)
+  },
+  {
+    path: 'procurement/bills',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PURCHASE_VIEW' },
+    loadComponent: () => import('./features/procurement/bills.component').then(m => m.PurchaseBillsComponent)
+  },
+  {
+    path: 'procurement/payments',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYMENT_VIEW' },
+    loadComponent: () => import('./features/procurement/payments.component').then(m => m.SupplierPaymentsComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

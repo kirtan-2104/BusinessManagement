@@ -83,23 +83,35 @@
 ### DEC-PUR-01: Purchase Order mandatory?
 - **Question:** Is raising a Purchase Order always required before receiving goods, or can goods be received without a PO?
 - **Options:** (A) PO always required. (B) PO optional — direct GRN allowed. (C) Configurable per branch.
-- **Owner input required:** For spot purchases (cash purchases), is a PO created?
-- **Affects:** Purchase workflow, GRN form
-- **Status:** OPEN
+- **Decision:** Option B — PO optional. Direct GRNs allowed for spot/cash purchases; PO reference is optional on GRN.
+- **Status:** DECIDED
+- **Date:** 2026-10-13
 
 ### DEC-PUR-02: Over-receipt tolerance
 - **Question:** If a supplier delivers more than the PO quantity, can the GRN record the actual quantity received?
-- **Options:** (A) Block over-receipt — must match PO exactly. (B) Allow over-receipt, warn. (C) Allow up to X% over-receipt (configurable tolerance).
-- **Owner input required:** Do suppliers commonly deliver slightly more or less? What happens in practice?
-- **Affects:** GRN validation logic
-- **Status:** OPEN
+- **Options:** (A) Block over-receipt — must match PO exactly. (B) Allow actual quantity received to be recorded. (C) Allow up to X% over-receipt.
+- **Decision:** Option B — GRN records actual received quantity (weight KG and bags count), PO line item receipt progress is updated accordingly.
+- **Status:** DECIDED
+- **Date:** 2026-10-13
 
 ### DEC-PUR-03: Can a purchase invoice exist without a GRN?
-- **Question:** Some businesses directly enter supplier invoices without recording a GRN (especially for service suppliers or advance payments). Is this needed?
-- **Options:** (A) Invoice always requires a GRN. (B) Invoice can be created without a GRN (non-inventory invoice). (C) Both — inventory invoices need GRN; service invoices do not.
-- **Owner input required:** Do you pay any service suppliers (transport, labour, electricity) through the purchase module?
-- **Affects:** Purchase Invoice entity design
-- **Status:** OPEN
+- **Question:** Some businesses directly enter supplier invoices without recording a GRN (especially for service suppliers or direct bills). Is this needed?
+- **Options:** (A) Invoice always requires a GRN. (B) Invoice can be created without a GRN. (C) Both — GRN is optional on Purchase Bill.
+- **Decision:** Option C — GRN reference is optional on PurchaseBill, allowing both GRN-matched inventory bills and direct expense/service bills.
+- **Status:** DECIDED
+- **Date:** 2026-10-13
+
+### DEC-PUR-04: Duplicate Supplier Invoice Number Protection
+- **Question:** How do we prevent entering the same vendor tax invoice multiple times?
+- **Decision:** Enforce unique index on `(TenantId, SupplierId, SupplierInvoiceNumber)` filtered by `IsDeleted = 0` in database and validated in service layer.
+- **Status:** DECIDED
+- **Date:** 2026-10-13
+
+### DEC-PUR-05: Immutability of Posted Purchase Documents
+- **Question:** Can users edit a Goods Receipt or Purchase Bill after it is posted?
+- **Decision:** Never. Once a GRN is posted, stock is committed to the inventory ledger. Once a Bill is posted, payables and tax credits are committed. Cancellations of posted documents are blocked; reversals or debit notes must be issued.
+- **Status:** DECIDED
+- **Date:** 2026-10-13
 
 ---
 
