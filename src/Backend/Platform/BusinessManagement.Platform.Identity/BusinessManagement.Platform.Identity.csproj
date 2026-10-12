@@ -2,6 +2,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
   </ItemGroup>
 
   <PropertyGroup>

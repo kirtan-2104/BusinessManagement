@@ -1,0 +1,151 @@
+import { Component, computed, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../core/services/auth.service';
+
+@Component({
+  selector: 'app-sidebar',
+  standalone: true,
+  imports: [CommonModule, RouterLink, RouterLinkActive],
+  template: `
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-section">
+        <span class="section-label">General</span>
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-item" id="nav-dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </div>
+
+      @if (canViewUsers() || canManageRoles()) {
+        <div class="sidebar-section">
+          <span class="section-label">Administration & RBAC</span>
+          
+          @if (canViewUsers()) {
+            <a routerLink="/admin/users" routerLinkActive="active" class="nav-item" id="nav-users">
+              <span class="nav-icon">👥</span>
+              <span class="nav-text">Users & Access</span>
+            </a>
+          }
+
+          @if (canManageRoles()) {
+            <a routerLink="/admin/roles" routerLinkActive="active" class="nav-item" id="nav-roles">
+              <span class="nav-icon">🛡️</span>
+              <span class="nav-text">Roles & Permissions</span>
+            </a>
+          }
+        </div>
+      }
+
+      <div class="sidebar-section">
+        <span class="section-label">Business Modules</span>
+        <div class="nav-item disabled">
+          <span class="nav-icon">📦</span>
+          <span class="nav-text">Master Data</span>
+          <span class="tag-upcoming">Phase 4</span>
+        </div>
+        <div class="nav-item disabled">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-text">Procurement</span>
+          <span class="tag-upcoming">Phase 5</span>
+        </div>
+        <div class="nav-item disabled">
+          <span class="nav-icon">🏭</span>
+          <span class="nav-text">Inventory</span>
+          <span class="tag-upcoming">Phase 6</span>
+        </div>
+        <div class="nav-item disabled">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Sales & Orders</span>
+          <span class="tag-upcoming">Phase 7</span>
+        </div>
+      </div>
+    </aside>
+  `,
+  styles: [`
+    .sidebar {
+      width: 260px;
+      height: calc(100vh - 64px);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-radius: 0;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      border-right: 1px solid var(--border-color);
+      background: rgba(17, 24, 39, 0.7);
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0 12px 8px 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-item:hover:not(.disabled) {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(79, 70, 229, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+    }
+
+    .nav-item.disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .nav-icon {
+      font-size: 1.125rem;
+    }
+
+    .nav-text {
+      flex: 1;
+    }
+
+    .tag-upcoming {
+      font-size: 0.625rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+  `]
+})
+export class SidebarComponent {
+  private readonly authService = inject(AuthService);
+
+  readonly canViewUsers = computed(() => this.authService.hasPermission('USER_VIEW'));
+  readonly canManageRoles = computed(() => this.authService.hasPermission('ROLE_MANAGE'));
+}

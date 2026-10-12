@@ -1,3 +1,36 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+import { permissionGuard } from './core/guards/permission.guard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login.component').then(m => m.LoginComponent)
+  },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
+  },
+  {
+    path: 'admin/users',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'USER_VIEW' },
+    loadComponent: () => import('./features/admin/users.component').then(m => m.UsersComponent)
+  },
+  {
+    path: 'admin/roles',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'ROLE_MANAGE' },
+    loadComponent: () => import('./features/admin/roles.component').then(m => m.RolesComponent)
+  },
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'dashboard'
+  },
+  {
+    path: '**',
+    redirectTo: 'dashboard'
+  }
+];

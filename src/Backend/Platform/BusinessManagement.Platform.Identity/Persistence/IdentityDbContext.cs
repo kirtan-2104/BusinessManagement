@@ -13,6 +13,7 @@ public class IdentityDbContext : BaseDbContext
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<UserBranch> UserBranches => Set<UserBranch>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     public IdentityDbContext(
         DbContextOptions<IdentityDbContext> options,
@@ -112,6 +113,25 @@ public class IdentityDbContext : BaseDbContext
                 .WithMany(u => u.UserBranches)
                 .HasForeignKey(ub => ub.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // RefreshToken Configuration
+        modelBuilder.Entity<RefreshToken>(b =>
+        {
+            b.ToTable("RefreshTokens");
+            b.HasKey(rt => rt.Id);
+            b.Property(rt => rt.Token).HasMaxLength(256).IsRequired();
+            b.Property(rt => rt.CreatedByIp).HasMaxLength(45);
+            b.Property(rt => rt.RevokedByIp).HasMaxLength(45);
+            b.Property(rt => rt.ReplacedByToken).HasMaxLength(256);
+
+            b.HasOne(rt => rt.User)
+                .WithMany()
+                .HasForeignKey(rt => rt.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            b.HasIndex(rt => new { rt.TenantId, rt.Token })
+                .IsUnique();
         });
     }
 }

@@ -25,6 +25,8 @@ public class Result
     public static Result Failure(Error error) => new(false, error);
     public static Result<TValue> Success<TValue>(TValue value) => new(value, true, Error.None);
     public static Result<TValue> Failure<TValue>(Error error) => new(default!, false, error);
+
+    public static implicit operator Result(Error error) => Failure(error);
 }
 
 /// <summary>
@@ -42,6 +44,12 @@ public sealed class Result<TValue> : Result
     public TValue Value => IsSuccess
         ? _value
         : throw new InvalidOperationException("Cannot access value of a failed result.");
+
+    public new static Result<TValue> Failure(Error error) => new(default!, false, error);
+    public static Result<TValue> Success(TValue value) => new(value, true, Error.None);
+
+    public static implicit operator Result<TValue>(Error error) => Failure(error);
+    public static implicit operator Result<TValue>(TValue value) => Success(value);
 }
 
 /// <summary>
@@ -50,6 +58,8 @@ public sealed class Result<TValue> : Result
 /// </summary>
 public sealed record Error(string Code, string Message)
 {
+    public string Description => Message;
+
     public static readonly Error None = new(string.Empty, string.Empty);
 
     public static Error NotFound(string entityName, object id) =>

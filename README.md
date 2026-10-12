@@ -61,8 +61,8 @@ BusinessManagement/
 | Phase 0 | Discovery and Requirements | ✅ COMPLETE |
 | Phase 1 | Architecture and Solution Foundation | ✅ COMPLETE |
 | Phase 2 | Database and Domain Foundation | ✅ COMPLETE |
-| Phase 3 | Authentication, Tenancy and RBAC | READY TO START |
-| Phase 4 | Master Data | NOT STARTED |
+| Phase 3 | Authentication, Tenancy and RBAC | ✅ COMPLETE |
+| Phase 4 | Master Data | READY TO START |
 | Phase 5 | Purchase-to-Pay | NOT STARTED |
 | Phase 6 | Inventory and Stock Ledger | NOT STARTED |
 | Phase 7 | Order-to-Cash / Sales | NOT STARTED |
@@ -89,12 +89,13 @@ BusinessManagement/
 ## Open Decisions Requiring Owner Input
 
 See `docs/DECISIONS.md` for the full list.
-Decisions addressed in Phase 2:
+Decisions addressed in Phase 2 & 3:
 - Negative stock policy: Configurable per-product (`AllowNegativeStock` column).
 - Dual-unit conversion: Configured with BaseUnit, SecondaryUnit, and ConversionFactor.
 - Multi-currency support: Multi-currency columns (`Amount` + `CurrencyCode`) on all tables with exchange rate table.
 - Audit & Soft-Delete: Implemented via interceptors and dynamic global query filters.
+- Tenancy & RBAC: Server-side JWT claims resolution, permission-based authorization policy (`[HasPermission]`), PBKDF2 password hashing, and complete cross-tenant isolation enforcement.
 
 ---
 
-*Last updated: Phase 2 — Database and Domain Foundation complete.*
+*Last updated: Phase 3 — Authentication, Tenancy and RBAC complete.*

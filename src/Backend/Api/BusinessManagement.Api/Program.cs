@@ -1,16 +1,75 @@
+using System.Text;
+using System.Text.Json;
+using BusinessManagement.Api.Authorization;
 using BusinessManagement.Api.Infrastructure;
 using BusinessManagement.Api.Middleware;
+using BusinessManagement.Modules.MasterData.Persistence;
+using BusinessManagement.Platform.Audit.Persistence;
+using BusinessManagement.Platform.Identity;
+using BusinessManagement.Platform.Identity.Persistence;
+using BusinessManagement.Platform.Identity.Services;
+using BusinessManagement.Platform.Tenancy.Persistence;
 using BusinessManagement.SharedKernel.Application;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using System.Text.Json;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Core Services
+// Core Context Services
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ITenantContext, TenantContext>();
 builder.Services.AddScoped<ICurrentUserContext, CurrentUserContext>();
+
+// Database Contexts
+var defaultConnectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
+    ?? "Server=(localdb)\\mssqllocaldb;Database=BusinessManagementDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=true";
+
+builder.Services.AddDbContext<TenancyDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<IdentityDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<AuditDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<MasterDataDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+
+// Identity & Auth Platform Services
+builder.Services.AddIdentityPlatform(builder.Configuration);
+
+// JWT Authentication Configuration
+var jwtOptions = new JwtOptions();
+builder.Configuration.GetSection(JwtOptions.SectionName).Bind(jwtOptions);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = true;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidIssuer = jwtOptions.Issuer,
+        ValidateAudience = true,
+        ValidAudience = jwtOptions.Audience,
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.FromMinutes(1)
+    };
+});
+
+// Permission-Based Authorization
+builder.Services.AddAuthorization();
+builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionAuthorizationPolicyProvider>();
+builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
 // Controllers & JSON configuration
 builder.Services.AddControllers()
@@ -62,6 +121,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("CorsPolicy");
+
+// 4. Authentication & Authorization
+app.UseAuthentication();
+app.UseAuthorization();
 
 // 4. Health Checks
 app.MapHealthChecks("/health", new HealthCheckOptions
