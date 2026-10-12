@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Identity\BusinessManagement.Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Audit\BusinessManagement.Platform.Audit.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Documents\BusinessManagement.Platform.Documents.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Notifications\BusinessManagement.Platform.Notifications.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Core\BusinessManagement.Finance.Core.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Tax\BusinessManagement.Finance.Tax.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Inventory\BusinessManagement.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Sales\BusinessManagement.Modules.Sales.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Payment\BusinessManagement.Modules.Payment.csproj" />
+    <ProjectReference Include="..\..\Reporting\BusinessManagement.Reporting\BusinessManagement.Reporting.csproj" />
+  </ItemGroup>
+
+</Project>

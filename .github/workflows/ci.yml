@@ -1,0 +1,36 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  backend-build-and-test:
+    name: Backend Build & Test (.NET 10)
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore Dependencies
+      run: dotnet restore src/Backend/BusinessManagement.slnx
+
+    - name: Build Solution
+      run: dotnet build src/Backend/BusinessManagement.slnx --configuration Release --no-restore
+
+    - name: Run Unit Tests
+      run: dotnet test tests/BusinessManagement.UnitTests/BusinessManagement.UnitTests.csproj --configuration Release --no-build --verbosity normal
+
+    - name: Run Integration Tests
+      run: dotnet test tests/BusinessManagement.IntegrationTests/BusinessManagement.IntegrationTests.csproj --configuration Release --no-build --verbosity normal
+
+    - name: Run API Tests
+      run: dotnet test tests/BusinessManagement.ApiTests/BusinessManagement.ApiTests.csproj --configuration Release --no-build --verbosity normal

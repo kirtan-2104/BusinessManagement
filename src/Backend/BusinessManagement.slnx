@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/Api/">
+    <Project Path="Api/BusinessManagement.Api/BusinessManagement.Api.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="Core/BusinessManagement.SharedKernel/BusinessManagement.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/Finance/">
+    <Project Path="Finance/BusinessManagement.Finance.Core/BusinessManagement.Finance.Core.csproj" />
+    <Project Path="Finance/BusinessManagement.Finance.Tax/BusinessManagement.Finance.Tax.csproj" />
+  </Folder>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Trading/">
+    <Project Path="Modules/Trading/BusinessManagement.Modules.Inventory/BusinessManagement.Modules.Inventory.csproj" />
+    <Project Path="Modules/Trading/BusinessManagement.Modules.MasterData/BusinessManagement.Modules.MasterData.csproj" />
+    <Project Path="Modules/Trading/BusinessManagement.Modules.Payment/BusinessManagement.Modules.Payment.csproj" />
+    <Project Path="Modules/Trading/BusinessManagement.Modules.Purchase/BusinessManagement.Modules.Purchase.csproj" />
+    <Project Path="Modules/Trading/BusinessManagement.Modules.Sales/BusinessManagement.Modules.Sales.csproj" />
+  </Folder>
+  <Folder Name="/Platform/">
+    <Project Path="Platform/BusinessManagement.Platform.Audit/BusinessManagement.Platform.Audit.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Documents/BusinessManagement.Platform.Documents.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Identity/BusinessManagement.Platform.Identity.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Notifications/BusinessManagement.Platform.Notifications.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Tenancy/BusinessManagement.Platform.Tenancy.csproj" />
+  </Folder>
+  <Folder Name="/Reporting/">
+    <Project Path="Reporting/BusinessManagement.Reporting/BusinessManagement.Reporting.csproj" />
+  </Folder>
+  <Project Path="../../tests/BusinessManagement.ApiTests/BusinessManagement.ApiTests.csproj" />
+  <Project Path="../../tests/BusinessManagement.IntegrationTests/BusinessManagement.IntegrationTests.csproj" />
+  <Project Path="../../tests/BusinessManagement.UnitTests/BusinessManagement.UnitTests.csproj" />
+  <Project Path="../Mobile/BusinessManagement.Mobile/BusinessManagement.Mobile.csproj" />
+</Solution>
