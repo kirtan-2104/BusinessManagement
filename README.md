@@ -60,8 +60,8 @@ BusinessManagement/
 |---|---|---|
 | Phase 0 | Discovery and Requirements | ✅ COMPLETE |
 | Phase 1 | Architecture and Solution Foundation | ✅ COMPLETE |
-| Phase 2 | Database and Domain Foundation | READY TO START |
-| Phase 3 | Authentication, Tenancy and RBAC | NOT STARTED |
+| Phase 2 | Database and Domain Foundation | ✅ COMPLETE |
+| Phase 3 | Authentication, Tenancy and RBAC | READY TO START |
 | Phase 4 | Master Data | NOT STARTED |
 | Phase 5 | Purchase-to-Pay | NOT STARTED |
 | Phase 6 | Inventory and Stock Ledger | NOT STARTED |
@@ -89,15 +89,12 @@ BusinessManagement/
 ## Open Decisions Requiring Owner Input
 
 See `docs/DECISIONS.md` for the full list.
-Critical decisions for Phase 2 (Database):
-- Negative stock policy
-- Weight vs piece count for products
-- GRN over-receipt tolerance
-- Overpayment handling
-- Financial year
-- Invoice numbering format
-- GST configuration (requires CA verification)
+Decisions addressed in Phase 2:
+- Negative stock policy: Configurable per-product (`AllowNegativeStock` column).
+- Dual-unit conversion: Configured with BaseUnit, SecondaryUnit, and ConversionFactor.
+- Multi-currency support: Multi-currency columns (`Amount` + `CurrencyCode`) on all tables with exchange rate table.
+- Audit & Soft-Delete: Implemented via interceptors and dynamic global query filters.
 
 ---
 
-*Last updated: Phase 0 — Discovery complete. Awaiting business-rule decisions before Phase 1.*
+*Last updated: Phase 2 — Database and Domain Foundation complete.*

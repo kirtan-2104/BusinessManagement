@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="FluentAssertions" Version="8.11.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.12" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
@@ -21,6 +22,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Backend\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
   </ItemGroup>
 
 </Project>

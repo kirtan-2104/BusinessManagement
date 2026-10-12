@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace BusinessManagement.SharedKernel.Domain;
 
 /// <summary>
@@ -16,6 +18,7 @@ public abstract class Entity<TId> where TId : notnull
 
     public TId Id { get; protected set; } = default!;
 
+    [NotMapped]
     public IReadOnlyList<DomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     protected void RaiseDomainEvent(DomainEvent domainEvent) =>
