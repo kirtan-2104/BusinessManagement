@@ -1,110 +1,179 @@
-# Roadmap — Business Management SaaS
+# Roadmap — Business Management SaaS Platform
 
-**Version:** 0.1 (Phase 0 — Discovery)
+**Version:** 0.2 (Revised — Multi-Business-Type SaaS Platform)
 **Date:** 2026-10-12
-**Status:** Draft
+**Status:** Confirmed by owner
 
 ---
 
-## Release Strategy
+## Platform Strategy
 
-The roadmap follows the **phase-gated** approach defined in the Antigravity Master Implementation Playbook.
-Each phase is a deployable increment — no code progresses without meeting its exit gate.
+This is a **horizontal SaaS platform** — one codebase, configurable for any business type.
+
+**Phase-gated:** Each phase must pass its exit gate before the next begins.
+**Business-type rollout:** Trading/Wholesale MVP first, then additional module sets wave by wave.
 
 ---
 
-## Timeline Overview
+## Roadmap Tiers
 
-| Phase | Name | Priority | Estimated Effort |
+### TIER 0 — Platform Foundation (Phases 0–3)
+Universal core that every business type shares. Must be perfectly correct.
+
+### TIER 1 — Trading/Wholesale MVP (Phases 4–13, 16, 18–20)
+The first fully operational business type. Validates the platform.
+
+### TIER 2 — SaaS Platform Layer (Phases 14–15, 17)
+Subscription management, tenant onboarding, customization engine, AI assistant.
+
+### TIER 3 — Additional Business Types (Post-MVP Waves)
+Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agriculture, Import/Export.
+
+---
+
+## Phase Timeline
+
+### TIER 0 — Platform Foundation
+
+| Phase | Name | Key Deliverables | Priority |
 |---|---|---|---|
-| Phase 0 | Discovery and Requirements | P0 Critical | 1 day |
-| Phase 1 | Architecture and Solution Foundation | P0 Critical | 2–3 days |
-| Phase 2 | Database and Domain Foundation | P0 Critical | 3–4 days |
-| Phase 3 | Authentication, Tenancy and RBAC | P0 Critical | 3–4 days |
-| Phase 4 | Master Data | P1 High | 3–4 days |
-| Phase 5 | Purchase-to-Pay | P1 High | 5–7 days |
-| Phase 6 | Inventory and Stock Ledger | P1 High | 3–4 days |
-| Phase 7 | Order-to-Cash / Sales | P1 High | 5–7 days |
-| Phase 8 | Payments, Receivables, Payables, Expenses | P1 High | 4–5 days |
-| Phase 9 | Finance Foundation | P1 High | 3–4 days |
-| Phase 10 | GST / Tax Architecture | P1 High | 3–4 days |
-| Phase 11 | Reports and Dashboard | P1 High | 4–5 days |
-| Phase 12 | Angular Production UI | P1 High | 4–5 days |
-| Phase 13 | .NET MAUI Mobile App | P2 Medium | 5–7 days |
-| Phase 14 | Customization and Workflow Engine | P3 Post-MVP | TBD |
-| Phase 15 | SaaS Subscription and Platform Administration | P3 Post-MVP | TBD |
-| Phase 16 | Audit, Documents and Notifications | P1 High | 3–4 days |
-| Phase 17 | AI Business Assistant | P3 Post-MVP | TBD |
-| Phase 18 | Automated QA, Security and Performance | P1 High | 4–5 days |
-| Phase 19 | Deployment and CI/CD | P0 Critical | 3–4 days |
-| Phase 20 | Production Readiness and Launch | P0 Critical | 2–3 days |
+| **Phase 0** | Discovery and Requirements | PRODUCT_VISION, REQUIREMENTS, BUSINESS_RULES, DECISIONS, ROADMAP, AI_RULES | P0 — DONE |
+| **Phase 1** | Architecture and Solution Foundation | .NET solution, Angular shell, MAUI shell, Clean Architecture, module boundaries, DI, logging, OpenAPI, health checks, CI | P0 |
+| **Phase 2** | Database and Domain Foundation | Domain model, EF Core schema, migrations, multi-currency support from day 1, multi-tenant indexes | P0 |
+| **Phase 3** | Authentication, Tenancy and RBAC | JWT auth, tenant isolation, RBAC (permission-based), branch/warehouse access, audit security events | P0 |
+
+### TIER 1 — Trading/Wholesale MVP
+
+| Phase | Name | Key Deliverables | Priority |
+|---|---|---|---|
+| **Phase 4** | Master Data | Products (with attributes), Categories, Units, Customers, Suppliers, Warehouses, Branches | P1 |
+| **Phase 5** | Purchase-to-Pay | PO (optional), GRN, Purchase Invoice, Supplier Payment, Supplier Returns | P1 |
+| **Phase 6** | Inventory and Stock Ledger | Immutable movement ledger, warehouse transfer, adjustment, opening balance, stock reports | P1 |
+| **Phase 7** | Order-to-Cash / Sales | Quotation, Sales Order, Delivery, Sales Invoice, Customer Receipt, Sales Returns | P1 |
+| **Phase 8** | Payments, Receivables, Payables, Expenses | Receipts, payments, allocation, partial payment, reversal, expense management | P1 |
+| **Phase 9** | Finance Foundation | Chart of accounts, journal, balanced entries, reversal, period control | P1 |
+| **Phase 10** | Tax Architecture | Multi-country tax engine, GST (CGST/SGST/IGST), VAT framework, HSN/SAC, effective-dated rules | P1 |
+| **Phase 11** | Reports and Dashboard | Stock, sales, purchase, receivables, payables, expenses, owner dashboard | P1 |
+| **Phase 12** | Angular Production UI | Feature modules, routing, guards, forms, validation, responsive, permission-aware | P1 |
+| **Phase 13** | .NET MAUI Mobile App | Login, dashboard, stock lookup, quick sale, receipt, expense, all business types aware | P1 |
+
+### TIER 1 continued — Cross-Cutting and Hardening
+
+| Phase | Name | Key Deliverables | Priority |
+|---|---|---|---|
+| **Phase 16** | Audit, Documents, Notifications | Audit trail, PDF generation, attachments, email/in-app notifications | P1 |
+| **Phase 18** | Automated QA, Security, Performance | Unit/integration/E2E tests, security review, performance profiling | P1 |
+| **Phase 19** | Deployment and CI/CD | Cloud infrastructure, CI pipeline, staging, secrets management, backups | P1 |
+| **Phase 20** | Production Readiness and Launch | Final audit, smoke tests, runbooks, user guide, CA tax verification sign-off | P0 |
+
+### TIER 2 — SaaS Platform Layer
+
+| Phase | Name | Key Deliverables | Priority |
+|---|---|---|---|
+| **Phase 14** | Customization and Workflow Engine | Custom fields, labels, templates, constrained workflow/approval engine | P2 |
+| **Phase 15** | SaaS Subscription and Platform Admin | Plans, feature entitlements, tenant lifecycle, billing abstraction, platform portal | P2 |
+| **Phase 17** | AI Business Assistant | Read-only AI assistant, authorized tools, tenant-isolated, audited | P2 |
 
 ---
 
-## MVP Milestone (Phases 0–13 + 16 + 18–20)
+## TIER 3 — Business Type Waves (Post-MVP)
 
-**Goal:** A real plastic trading company can run its daily operations on this system.
+### Wave 2 — Retail / POS and Manufacturing
+*Start: After MVP (Trading) is stable in production*
 
-**MVP Contains:**
-- Multi-tenant company / branch / warehouse
-- Authentication and RBAC (permission-based)
-- Product, category, unit, customer, supplier master data
-- Purchase-to-Pay: PO (optional), GRN, Purchase Invoice, Supplier Payment
-- Inventory: immutable stock ledger, warehouse transfer, adjustment
-- Order-to-Cash: Sales Order, Delivery, Sales Invoice, Customer Receipt
-- Expenses
-- GST/tax abstraction (verified before production)
-- Reports: stock, sales, purchase, outstanding, expenses, dashboard
-- Audit trail on all critical mutations
-- Invoice PDF generation
-- Angular responsive web UI
-- .NET MAUI mobile app (owner / quick-ops flows)
-- Automated tests and security review
-- CI/CD and cloud deployment
+| Module Set | Key Deliverables |
+|---|---|
+| **Retail / POS** | POS counter, barcode, quick checkout, shift management, loyalty, promotions |
+| **Manufacturing** | BOM/Recipe, Production Orders, WIP, Material Requisition, Finished Goods Receipt, Cost Sheet |
 
-**MVP Does NOT Contain (Post-MVP):**
-- Tenant custom fields / labels / templates
-- Visual workflow / approval designer
-- SaaS subscription billing
-- Platform administration portal
-- AI business assistant
-- Full double-entry accounting (trial balance / P&L / balance sheet)
-- GST portal / e-invoice integration
-- Multi-currency
-- Offline mobile sync
-- SMS/WhatsApp notifications
+### Wave 3 — Services and Restaurant/F&B
+*Start: 3–6 months post-MVP*
+
+| Module Set | Key Deliverables |
+|---|---|
+| **Service Business** | Projects, milestones, timesheet, service billing, contracts, expense reimbursement |
+| **Restaurant / F&B** | Table management, KOT, kitchen management, menu/recipe costing, delivery integration |
+
+### Wave 4 — Real Estate and Logistics
+*Start: 6–12 months post-MVP*
+
+| Module Set | Key Deliverables |
+|---|---|
+| **Real Estate** | Property master, leases, rent schedules, maintenance, utility billing |
+| **Logistics / Transport** | Fleet, driver, trip management, freight billing, fuel/maintenance, POD |
+
+### Wave 5 — Agriculture, Import/Export, Payroll, Assets
+*Start: 12+ months post-MVP*
+
+| Module Set | Key Deliverables |
+|---|---|
+| **Agriculture / Commodity** | Season management, commodity pricing, lot tracking, cold storage |
+| **Import / Export** | LC management, customs/duty, shipping, forex, port tracking |
+| **Payroll** | Employee master, salary structure, attendance, statutory compliance (PF/ESI/TDS) |
+| **Asset Management** | Asset register, depreciation, disposal, maintenance scheduling |
 
 ---
 
-## Post-MVP Phases (SaaS Platform)
+## Multi-Currency and Multi-Tax Rollout
 
-### Phase 14 — Customization and Workflow Engine
-Allow tenants to add custom fields, configure document templates, set up approval workflows (constrained — no arbitrary code execution).
+| Capability | Phase | Notes |
+|---|---|---|
+| Multi-currency schema (base + foreign currency) | Phase 2 | Must be in the schema from day 1 |
+| GST India (CGST/SGST/IGST) | Phase 10 | Verified by CA before production |
+| VAT / international tax framework | Phase 10 | Extensible tax engine design |
+| e-Invoicing / IRN (India) | Post-MVP | Requires GST portal integration |
+| GSTR filing support | Post-MVP | Requires GST portal integration |
+| Withholding Tax / TDS (India) | Post-MVP | Wave 5 / Payroll phase |
 
-### Phase 15 — SaaS Subscription and Platform Administration
-Subscription plans, feature entitlements, tenant lifecycle (trial / active / suspended), billing integration abstraction, platform admin portal.
+---
 
-### Phase 17 — AI Business Assistant
-Read-only AI assistant backed by authorized reporting tools. Answers questions about stock, sales, outstanding, expenses. No direct database access; no write operations in first release.
+## Payroll — Special Note
 
-### Beyond Phase 20
-- GST portal integration / e-invoicing (IRN / QR code)
-- Tally / Zoho / accounting software export
-- WhatsApp / SMS payment reminders
-- Multi-currency
-- Manufacturing / BOM module
-- Full double-entry accounting with trial balance, P&L, balance sheet
-- Mobile offline sync
+Payroll was requested as a universal module. It will be built as a **separate module set** — not part of the initial MVP — because:
+1. Payroll statutory rules vary significantly by country.
+2. Indian payroll (PF/ESI/PT/TDS) requires CA/statutory expert verification before production.
+3. Payroll errors have legal consequences; it must be fully tested.
+
+**Decision:** Payroll is Wave 5, not MVP.
 
 ---
 
 ## Gate Rules
 
-- No phase starts until the previous phase's exit gate is passed.
+- No phase starts without the previous phase's exit gate being passed.
 - No phase starts if required open DECISIONS.md items for that phase are unanswered.
-- Tax/GST features: production deployment only after qualified CA verification.
-- Every phase produces a git commit with the phase tag.
+- Tax/GST/payroll features: production deployment only after qualified CA/tax professional verification.
+- New business-type waves: start only after MVP business type is stable in production.
+- Every phase produces a committed git tag.
+
+---
+
+## MVP Definition (Trading/Wholesale — Production Ready)
+
+**A plastic trading (or general wholesale) company can run their entire daily operation on this platform:**
+
+```
+✅ Multi-tenant (any number of companies, branches, warehouses)
+✅ Authentication and RBAC (permission-based, branch/warehouse scoped)
+✅ Product, Category, Unit, Customer, Supplier master data
+✅ Purchase-to-Pay (PO optional, GRN, Invoice, Payment, Returns)
+✅ Inventory (immutable stock ledger, transfers, adjustments)
+✅ Order-to-Cash (Order, Delivery, Invoice, Receipt, Returns)
+✅ Expenses
+✅ Multi-currency capable (base currency per tenant)
+✅ GST/Tax (verified by CA before production use)
+✅ Reports: stock, sales, purchase, receivables, payables, expenses
+✅ Owner dashboard with real-time metrics
+✅ Audit trail on all critical mutations
+✅ Invoice PDF generation (GST-compliant fields, CA-verified)
+✅ Angular responsive web UI
+✅ .NET MAUI mobile app (owner and quick-operation flows)
+✅ Automated tests and security review
+✅ CI/CD and cloud deployment
+✅ Backup and recovery tested
+```
 
 ---
 
 *Document owner: Product Owner / Business Owner*
+*Version 0.2: Expanded to full multi-business-type SaaS platform with phase-gated delivery*

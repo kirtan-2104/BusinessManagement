@@ -1,224 +1,294 @@
-# Product Vision — Business Management SaaS
+# Product Vision — Business Management SaaS Platform
 
-**Version:** 0.1 (Phase 0 — Discovery)
+**Version:** 0.2 (Revised — Multi-Business-Type SaaS Platform)
 **Date:** 2026-10-12
-**Status:** Draft — awaiting owner review and business-rule decisions
+**Status:** Confirmed by owner — supersedes v0.1
 
 ---
 
 ## 1. Vision Statement
 
-Build a **production-grade, multi-tenant Business Management SaaS** that solves the real operational needs of a plastic trading company today, and can be extended — through configuration rather than code forks — to serve retail, wholesale, distribution, services, and other SME business types in the future.
+Build a **production-grade, configurable, multi-tenant Business Management SaaS Platform** that can serve **any type of SME business** through a single codebase.
 
-The platform must be trustworthy, auditable, and financially correct from day one. Impressive-looking screens with incorrect numbers are not acceptable.
+Each tenant selects their **business type at signup** and the platform adapts its active modules, workflows, and UI to match that business. The underlying architecture — tenancy, RBAC, inventory ledger, financial core, tax engine, audit — is shared across all business types.
 
----
+**Initial proving ground:** A plastic trading company (Purchase → Inventory → Sales → Finance).
+**Long-term platform:** Any SME — trading, retail, manufacturing, services, restaurant, real estate, logistics, agriculture, import/export.
 
-## 2. Problem Statement
-
-Plastic trading businesses (and similar SMEs) typically suffer from:
-
-- **No single source of truth** — stock figures on whiteboards, invoices in Excel, payments tracked in notebooks.
-- **No audit trail** — no way to know who changed what and when.
-- **Error-prone calculations** — GST, discounts and totals manually computed and inconsistently applied.
-- **Disconnected workflows** — purchase, inventory, sales, and payment are tracked in separate tools with no linkage.
-- **Ownership blind spots** — business owners have no real-time view of outstanding receivables, payables, or stock position.
-- **No mobile access** — owners cannot check business health while away.
+> The AI is the implementation engine.
+> You are the product owner and final approver.
+> We build one vertical at a time, phase by phase.
 
 ---
 
-## 3. Target Market
+## 2. The Core Insight
 
-### Initial (MVP)
-- Plastic trading companies: raw material importers/traders, plastic granule distributors, plastic product wholesalers.
-- Company size: 1–50 employees, 1–5 warehouses, INR-denominated operations.
-- Jurisdiction: India (GST applicable).
+Most business management software either:
+- (A) Is too narrow — built for one industry, unusable for another.
+- (B) Is too complex — forces all modules on all users regardless of need.
 
-### Future (SaaS expansion)
-- General wholesale/distribution SMEs.
-- Retail businesses.
-- Service businesses.
-- Manufacturing (light).
-- Any SME requiring purchase → inventory → sales → payment → finance operations.
+**This platform's approach:** A universal configurable core with business-type profiles.
+- **Core platform:** Tenancy, Identity/RBAC, Audit, Documents, Notifications, Finance engine, Tax engine — always present.
+- **Business-type modules:** Enabled per tenant based on their selected business profile.
+- **Configuration:** Tenants customize labels, workflows, numbering, fields — within safe boundaries.
 
 ---
 
-## 4. User Personas
+## 3. Supported Business Types (All)
 
-### P1 — Business Owner / Managing Director
-- **Goal:** Real-time visibility into sales, stock, outstanding, and cash position.
-- **Access:** Full read, selective write. Uses mobile dashboard daily.
-- **Pain point:** Doesn't know which customers owe money or what stock is available without calling staff.
-
-### P2 — Operations Manager / Branch Manager
-- **Goal:** Oversee daily purchase, inventory, and sales operations.
-- **Access:** Full operational access for their branch/warehouse.
-- **Pain point:** Cannot produce reliable reports quickly.
-
-### P3 — Purchase Executive / Buyer
-- **Goal:** Create purchase orders, record goods receipts, enter supplier invoices.
-- **Access:** Purchase module only.
-- **Pain point:** Duplicate invoice entry, no stock visibility when ordering.
-
-### P4 — Sales Executive
-- **Goal:** Create sales orders and invoices, check stock availability, record customer payments.
-- **Access:** Sales and inventory lookup.
-- **Pain point:** Prices are inconsistent; stock checking is manual.
-
-### P5 — Accounts Executive / Bookkeeper
-- **Goal:** Record payments, expenses, reconcile receivables/payables, generate reports.
-- **Access:** Finance, payment, expense, reporting modules.
-- **Pain point:** Payments not linked to invoices; outstanding balance not reliable.
-
-### P6 — Warehouse Keeper / Store Person
-- **Goal:** Record stock movements, transfers, adjustments.
-- **Access:** Inventory module only.
-- **Pain point:** Paper-based stock records; discrepancies discovered only during physical count.
-
-### P7 — Platform Administrator (SaaS)
-- **Goal:** Manage tenants, plans, billing, onboarding.
-- **Access:** Platform admin only — completely separated from tenant business data.
-- **Note:** This role must never overlap with tenant roles.
-
----
-
-## 5. Business Capabilities
-
-| Capability | MVP | Post-MVP |
+| Business Type | Primary Modules | Key Differentiator |
 |---|---|---|
-| Multi-tenant company/branch/warehouse | YES | YES |
-| Authentication and RBAC | YES | YES |
-| Product / category / unit masters | YES | YES |
-| Customer / supplier masters | YES | YES |
-| Purchase-to-Pay workflow | YES | YES |
-| Inventory / stock ledger | YES | YES |
-| Warehouse transfer and adjustment | YES | YES |
-| Order-to-Cash / Sales workflow | YES | YES |
-| Customer receipts | YES | YES |
-| Supplier payments | YES | YES |
-| Expense management | YES | YES |
-| GST / tax abstraction | YES (basic) | YES (full) |
-| Reports — stock, sales, purchase, outstanding | YES | YES |
-| Owner dashboard | YES | YES |
-| Audit trail | YES | YES |
-| Invoice PDF generation | YES | YES |
-| Angular responsive web UI | YES | YES |
-| .NET MAUI mobile app | YES (owner/quick ops) | YES (full) |
-| Chart of accounts / journal foundation | YES (basic) | YES (full) |
-| Tenant custom fields / labels | NO | YES |
-| Configurable workflow engine | NO | YES |
-| SaaS subscription / plan management | NO | YES |
-| Platform administration | NO | YES |
-| AI business assistant | NO | YES |
-| Automated QA / security hardening | YES | YES |
-| CI/CD + deployment | YES | YES |
+| **Plastic / Raw Material Trading** | Purchase, Inventory, Sales, Finance | Grade/type tracking, weight-based stock |
+| **General Wholesale / Distribution** | Purchase, Inventory, Sales, Finance | Route/territory, bulk pricing, delivery |
+| **Retail (Shop / Showroom)** | POS, Inventory, Sales, Finance | Counter sales, barcode, quick checkout |
+| **Manufacturing** | Purchase, Production/BOM, Inventory, Sales, Finance | Bill of Materials, work orders, WIP |
+| **Service Business** | Projects, Time Tracking, Service Billing, Finance | Billing by time/milestone, no inventory |
+| **Restaurant / F&B** | POS, Kitchen Management, Recipe/BOM, Inventory | Table management, KOT, recipe costing |
+| **Real Estate / Property** | Property Management, Lease, Maintenance, Finance | Recurring rent, property assets |
+| **Logistics / Transport** | Trip Management, Vehicle, Driver, Freight Billing | Fleet, route, per-trip billing |
+| **Agriculture / Commodity** | Purchase, Inventory, Sales, Commodity Pricing | Season-based, mandi rates, weight |
+| **Import / Export** | Purchase, Customs/Duty, Inventory, Sales, Finance | LC management, duty, forex |
 
 ---
 
-## 6. Core Workflows
+## 4. Platform Architecture Principle
 
-### 6.1 Purchase-to-Pay
 ```
-Supplier Master
-    -> Purchase Order (optional; may be skipped for spot purchases)
-    -> Goods Receipt Note (GRN) — triggers inventory IN movement
-    -> Purchase Invoice (linked to GRN) — triggers supplier payable
-    -> Supplier Payment — settles payable
-    -> Optional: Supplier Credit Note / Return
-```
-
-### 6.2 Order-to-Cash / Sales
-```
-Customer Master
-    -> Quotation (optional)
-    -> Sales Order
-    -> Delivery / Issue — triggers inventory OUT movement
-    -> Sales Invoice (linked to delivery) — triggers customer receivable
-    -> Customer Receipt (payment) — settles receivable
-    -> Optional: Sales Return / Credit Note
-```
-
-### 6.3 Inventory
-```
-Opening Balance Entry
-    -> Stock Inward (from GRN)
-    -> Stock Outward (from Sales Delivery)
-    -> Warehouse Transfer (IN/OUT pair)
-    -> Stock Adjustment (with reason and authorization)
-    -> Stock Ledger (immutable audit trail)
-    -> Stock Position Report (calculated from ledger)
-```
-
-### 6.4 Payment and Receipt
-```
-Sales Invoice -> Customer Receipt -> Allocation -> Close Receivable
-Purchase Invoice -> Supplier Payment -> Allocation -> Close Payable
-Expense -> Payment Method -> Expense Record
+┌─────────────────────────────────────────────────────────────┐
+│                    PLATFORM CORE (Always On)                │
+│  Tenancy │ Identity/RBAC │ Audit │ Documents │ Notifications │
+│  Finance Engine │ Tax Engine │ Reporting │ AI Assistant      │
+└─────────────────────────────────────────────────────────────┘
+                              │
+        ┌─────────────────────┼──────────────────────┐
+        │                     │                      │
+┌───────▼──────┐   ┌──────────▼──────┐   ┌──────────▼──────┐
+│ TRADING      │   │ RETAIL / POS    │   │ MANUFACTURING   │
+│ MODULE SET   │   │ MODULE SET      │   │ MODULE SET      │
+│ Purchase     │   │ POS Counter     │   │ BOM / Recipe    │
+│ Inventory    │   │ Inventory       │   │ Production Ord. │
+│ Sales/SO     │   │ Sales           │   │ Work in Prog.   │
+│ Receivables  │   │ Receivables     │   │ Cost Sheet      │
+└──────────────┘   └─────────────────┘   └─────────────────┘
+        │                     │                      │
+┌───────▼──────┐   ┌──────────▼──────┐   ┌──────────▼──────┐
+│ SERVICES     │   │ RESTAURANT      │   │ REAL ESTATE     │
+│ MODULE SET   │   │ MODULE SET      │   │ MODULE SET      │
+│ Projects     │   │ Table/KOT       │   │ Properties      │
+│ Timesheets   │   │ Kitchen Mgmt    │   │ Leases          │
+│ Service Bill │   │ Recipe/BOM      │   │ Maintenance     │
+│ Contracts    │   │ Delivery Mgmt   │   │ Rent Collection │
+└──────────────┘   └─────────────────┘   └─────────────────┘
 ```
 
 ---
 
-## 7. Non-Functional Requirements
+## 5. User Personas (Platform-Wide)
+
+### Platform Level
+| Persona | Role |
+|---|---|
+| **Platform Admin** | Manages tenants, plans, billing, onboarding. Completely isolated from tenant data. |
+| **Platform Support** | Read-only access to tenant technical data for support purposes only. |
+
+### Tenant Level (All Business Types)
+| Persona | Role |
+|---|---|
+| **Business Owner / MD** | Full visibility. Strategic decisions. Mobile dashboard primary user. |
+| **Operations Manager** | Day-to-day operations across modules. Branch/location scoped. |
+| **Purchase / Procurement Executive** | Purchase orders, GRN, supplier invoices. |
+| **Sales Executive** | Quotations, orders, invoices, customer receipts. |
+| **Accounts / Finance Executive** | Payments, expenses, reconciliation, reports. |
+| **Warehouse / Store Person** | Stock movements, transfers, adjustments. |
+| **Production Supervisor** (Mfg) | Work orders, BOM consumption, output recording. |
+| **Service Technician** (Services) | Timesheets, job completion, material usage. |
+| **POS Cashier** (Retail/Restaurant) | Counter sales, cash handling, end-of-day. |
+| **Restaurant Captain/Waiter** (F&B) | Table orders, KOT, service. |
+| **Property Manager** (Real Estate) | Lease management, rent collection, maintenance. |
+| **Driver / Logistics Executive** (Transport) | Trip management, delivery confirmation. |
+
+---
+
+## 6. Universal Platform Modules (Always Present)
+
+These modules exist regardless of business type selected:
+
+| Module | Description |
+|---|---|
+| **Tenancy** | Tenant, Company, Branch, Location/Warehouse |
+| **Identity & RBAC** | Users, Roles, Permissions (permission-based, not role-name) |
+| **Finance Core** | Chart of Accounts, Journal, Ledger, Period Control |
+| **Tax Engine** | Multi-country tax (GST India, VAT, etc.), effective-dated rules |
+| **Party Management** | Customers, Suppliers, Employees as configurable party types |
+| **Audit** | Immutable audit trail for all critical mutations |
+| **Documents** | PDF generation, file attachments, secure access |
+| **Notifications** | In-app, Email, SMS, WhatsApp (provider-abstracted) |
+| **Reports & Dashboard** | Business-type-aware reporting layer |
+| **Customization** | Custom fields, labels, document templates (tenant-scoped, safe) |
+| **Workflow Engine** | Constrained approval/workflow engine (no arbitrary code) |
+| **AI Assistant** | Read-only authorized business assistant |
+| **Subscription / Entitlement** | Plan management, feature gating, usage limits |
+
+---
+
+## 7. Business-Type Module Sets
+
+### 7.1 Trading / Wholesale / Distribution
+- Purchase-to-Pay (PO → GRN → Invoice → Payment)
+- Inventory / Stock Ledger (immutable movements)
+- Warehouse Management (multi-warehouse, transfers)
+- Order-to-Cash (Quotation → SO → Delivery → Invoice → Receipt)
+- Price Lists / Customer Pricing
+- Receivables & Payables Management
+
+### 7.2 Retail / POS
+- Point of Sale (quick counter billing, barcode scan)
+- Inventory (real-time stock deduction per sale)
+- Customer Loyalty / Membership
+- Shift Management / Cash Register
+- Returns and Exchanges
+- Price Management (MRP, selling price, promotions)
+
+### 7.3 Manufacturing
+- Bill of Materials (BOM / Recipe)
+- Production Orders / Work Orders
+- Material Requisition (from stores to production)
+- Work in Progress (WIP) tracking
+- Finished Goods Receipt (from production to warehouse)
+- Production Cost Sheet
+- Quality Control (basic)
+- Scrap / By-product handling
+
+### 7.4 Service Business
+- Service Contracts / Agreements
+- Project Management (phases, milestones)
+- Timesheet / Time Tracking
+- Service Invoice (by time, milestone, or fixed fee)
+- Expense Reimbursement
+- Resource Utilization Reports
+
+### 7.5 Restaurant / F&B
+- Table Management (floor plan, table status)
+- KOT (Kitchen Order Ticket)
+- Menu / Recipe Management
+- Kitchen Display System (KDS) integration (future)
+- POS for quick counter / takeaway
+- Ingredient / Recipe Costing
+- Delivery Management (Swiggy/Zomato integration — future)
+- Shift / Cash Closing
+
+### 7.6 Real Estate / Property Management
+- Property Master (units, buildings, plots)
+- Tenant/Lease Management
+- Rent Schedules and Collection
+- Maintenance Requests and Work Orders
+- Society / HOA Accounting
+- NOC / Document Management
+- Utility Billing
+
+### 7.7 Logistics / Transport
+- Vehicle / Fleet Master
+- Driver Management
+- Trip / Consignment Management
+- Freight Billing (per trip, per kg, per km)
+- Fuel and Maintenance Tracking
+- POD (Proof of Delivery)
+- Route Planning (basic)
+
+### 7.8 Agriculture / Commodity Trading
+- Season / Crop Cycle Management
+- Mandi / Market Rate Integration (future)
+- Weight Bridge / Quality Testing
+- Farmer / Supplier Management
+- Commodity Pricing (lot-based)
+- Cold Storage / Warehouse
+
+### 7.9 Import / Export
+- Letter of Credit (LC) Management
+- Customs / Duty Management
+- Shipping Bill / Bill of Lading
+- Forex / Multi-currency Handling
+- Port / Container Tracking
+- Agent / CHA Management
+
+---
+
+## 8. Multi-Currency and Multi-Country Tax
+
+| Feature | Scope |
+|---|---|
+| **Multi-currency** | All monetary values stored with currency code; base currency per tenant; exchange rates tracked |
+| **GST (India)** | CGST, SGST, IGST, CESS; HSN/SAC codes; e-invoicing (IRN); GSTR filing support |
+| **VAT (International)** | Configurable tax framework supporting VAT, sales tax, and other country-specific taxes |
+| **Tax-exclusive vs tax-inclusive pricing** | Configurable per tenant |
+| **Withholding Tax / TDS** | India TDS/TCS — post-MVP for non-trading modules |
+
+---
+
+## 9. Payroll Module
+
+| Feature | Scope |
+|---|---|
+| **Employee Master** | Profile, designation, department, branch |
+| **Salary Structure** | Configurable components (Basic, HRA, DA, PF, ESI, PT, TDS) |
+| **Attendance / Leave** | Attendance tracking, leave types, accrual |
+| **Payroll Processing** | Monthly payslip generation, statutory compliance |
+| **Statutory Compliance (India)** | PF, ESI, PT, TDS (Form 16) — requires CA verification |
+| **Bank Transfer / Payslip** | Payment file generation, email payslip |
+
+---
+
+## 10. Asset Management Module
+
+| Feature | Scope |
+|---|---|
+| **Asset Master** | Asset type, location, purchase details, value |
+| **Depreciation** | Straight-line, written-down value methods |
+| **Asset Register** | Auditable register per branch |
+| **Disposal / Write-off** | Controlled disposal with financial effect |
+| **Maintenance Scheduling** | Preventive maintenance records |
+
+---
+
+## 11. MVP Strategy (Still Applies)
+
+The MVP proves the platform with the **Trading / Wholesale** business type.
+Every other business type is built as a configurable module set on the same foundation.
+
+**MVP Release = Trading Module Set fully operational on the universal platform core.**
+
+Once MVP is validated in production, enable other business types one by one as additional module sets.
+
+---
+
+## 12. Non-Functional Requirements
 
 | Requirement | Target |
 |---|---|
-| Multi-tenancy | Full data isolation per tenant; server-enforced |
-| Security | OWASP Top 10 mitigated; RBAC permission-based |
-| Data integrity | Authoritative calculations on server; DB constraints; concurrency handling |
-| Auditability | All critical mutations recorded with actor/timestamp |
-| Performance | Report queries < 3s on 2 years realistic data; API < 500ms P95 |
-| Availability | 99.5% uptime target (single-region to start) |
-| Scalability | Modular monolith — no premature microservices |
-| Maintainability | Clean Architecture; documented decisions |
-| Mobile | .NET MAUI; Android and iOS; same backend APIs |
-| Observability | Structured logging; health checks; error alerting |
-| Backup | Daily automated backup; tested recovery |
-| Compliance | GST/tax rules verified with qualified professional before production |
+| Multi-tenancy | Full data isolation; server-enforced; tenant picks business type at signup |
+| Business-type adaptability | Module set enables/disables per tenant business profile |
+| Security | OWASP Top 10; permission-based RBAC; no cross-tenant access |
+| Multi-currency | All monetary fields currency-aware from the start |
+| Multi-tax | Tax engine pluggable; GST India first, VAT international second |
+| Performance | API P95 < 500ms; reports < 3s on 2 years of data |
+| Scalability | Modular monolith; no premature microservices |
+| Mobile | .NET MAUI; all business types use same backend APIs |
+| Auditability | Every critical mutation audited; immutable records |
+| Compliance | Tax rules verified by qualified professional per jurisdiction before production |
 
 ---
 
-## 8. MVP Boundary (Explicit)
+## 13. Phased Business-Type Rollout
 
-### IN SCOPE for MVP
-All items marked YES in the capability table above.
-
-### OUT OF SCOPE for MVP (Phase 14+)
-- Tenant custom fields, custom labels, custom document templates
-- Visual workflow designer / approval engine
-- SaaS subscription billing integration (Stripe, Razorpay, etc.)
-- Platform-level tenant administration portal
-- AI business assistant
-- Full double-entry accounting module
-- Barcode / QR scanning (MAUI — depends on hardware availability)
-- Offline sync (MAUI)
-- Multi-currency (unless explicitly required before launch)
-- Integrations (Tally, Zoho, GST portal, e-invoice API)
-
----
-
-## 9. Success Metrics for MVP
-
-- A complete Purchase -> GRN -> Invoice -> Payment cycle completes with correct stock and payable effects.
-- A complete Sales -> Delivery -> Invoice -> Receipt cycle completes with correct stock and receivable effects.
-- Stock position matches physical count within acceptable tolerance.
-- GST-structured invoice PDF is generated (verified by accountant before production use).
-- Owner can view real-time dashboard on mobile.
-- All critical actions are audited.
-- No cross-tenant data leakage in automated tests.
-
----
-
-## 10. Assumptions (require owner confirmation)
-
-- ASSUMPTION-001: The initial tenant is a single plastic trading company with one or more branches/warehouses in India.
-- ASSUMPTION-002: The primary currency is INR. Multi-currency is not in MVP scope.
-- ASSUMPTION-003: GST is applicable. The specific GST configuration (CGST/SGST/IGST applicability, HSN codes, tax slabs) must be verified with a qualified CA/tax professional before production use.
-- ASSUMPTION-004: Product stock is tracked by quantity (units/kg/pcs — to be confirmed). Grade, type, and specification are tracked as product attributes.
-- ASSUMPTION-005: The business operates with a standard financial year (April–March, India). This must be confirmed.
-- ASSUMPTION-006: The initial deployment target is a single cloud region. DR strategy TBD.
-- ASSUMPTION-007: Email is the initial notification channel. SMS/WhatsApp for payment reminders is post-MVP.
+| Rollout | Business Types | After |
+|---|---|---|
+| **MVP** | Trading, Wholesale, Distribution | Phase 20 |
+| **Wave 2** | Retail / POS, Manufacturing | After MVP stable |
+| **Wave 3** | Services, Restaurant/F&B | 3–6 months post-MVP |
+| **Wave 4** | Real Estate, Logistics, Agriculture | 6–12 months post-MVP |
+| **Wave 5** | Import/Export, Payroll, Asset Management | 12+ months post-MVP |
 
 ---
 
 *Document owner: Business Owner / Product Owner*
-*Next review: After Phase 0 business-rule interrogation (Phase 0B)*
+*Version 0.2: Expanded from plastic-trading-only to full multi-business-type SaaS platform*

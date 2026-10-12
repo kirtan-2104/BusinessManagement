@@ -1,34 +1,38 @@
-# Requirements — Business Management SaaS (Plastic Trading MVP)
+# Requirements — Business Management SaaS Platform
 
-**Version:** 0.1 (Phase 0 — Discovery)
+**Version:** 0.2 (Revised — Multi-Business-Type Platform)
 **Date:** 2026-10-12
-**Status:** Draft — pending business-rule decisions from owner
+**Status:** Updated to reflect all-business-type SaaS platform vision
 
 ---
 
-## 1. Scope
+## 1. Platform Scope
 
-This document covers the functional and non-functional requirements for the **MVP release** targeting a plastic trading company. Post-MVP SaaS platform requirements (customization engine, subscription billing, AI assistant) are listed but marked deferred.
+This platform serves **any SME business type** through a single configurable codebase.
+Business types confirmed for support: Plastic/Raw Material Trading, General Wholesale/Distribution,
+Retail/POS, Manufacturing, Service Business, Restaurant/F&B, Real Estate,
+Logistics/Transport, Agriculture/Commodity Trading, Import/Export.
+
+**MVP:** Trading/Wholesale fully operational. All other types added in waves post-MVP.
 
 ---
 
-## 2. Functional Requirements
+## 2. Universal Platform Requirements (All Business Types)
 
 ---
 
-### 2.1 Tenancy, Company and Organizational Structure
+### 2.1 Tenancy and Business-Type Configuration
 
 | ID | Requirement | Priority |
 |---|---|---|
-| TENANT-01 | The system supports multiple tenants. Each tenant is fully isolated. | MVP |
-| TENANT-02 | A tenant represents one registered company / business entity. | MVP |
-| TENANT-03 | A tenant can have multiple branches (locations). | MVP |
-| TENANT-04 | Each branch can have one or more warehouses. | MVP |
-| TENANT-05 | Users are scoped to a tenant and may be further restricted to specific branches. | MVP |
-| TENANT-06 | Tenant identity is derived exclusively from authenticated claims on the server. The client never supplies an authoritative tenant ID. | MVP |
-| TENANT-07 | Platform administration is a separate concern from tenant administration. | MVP |
-
-**OPEN DECISIONS:** See DECISIONS.md — TENANCY section.
+| TENANT-01 | The platform supports unlimited tenants with full data isolation. | MVP |
+| TENANT-02 | Each tenant selects a **business type** at signup. The platform adapts active modules and UI accordingly. | MVP (design), Wave 2+ (non-trading types) |
+| TENANT-03 | A tenant represents one registered business entity (company). | MVP |
+| TENANT-04 | A tenant can have multiple branches/locations. | MVP |
+| TENANT-05 | Each branch/location can have one or more warehouses/stock locations. | MVP |
+| TENANT-06 | Tenant identity is derived exclusively from authenticated server-side claims. Never client-supplied. | MVP |
+| TENANT-07 | Business-type determines which module sets are available; the subscription plan further gates features within those sets. | MVP (design) |
+| TENANT-08 | Platform administration is completely isolated from tenant business data. Platform admins cannot access tenant business records. | MVP |
 
 ---
 
@@ -36,250 +40,310 @@ This document covers the functional and non-functional requirements for the **MV
 
 | ID | Requirement | Priority |
 |---|---|---|
-| AUTH-01 | Users authenticate with username/email and password. | MVP |
-| AUTH-02 | JWT (or equivalent server-issued token) is used for API authentication. | MVP |
-| AUTH-03 | Passwords are stored using a strong hashing algorithm (bcrypt / Argon2 or ASP.NET Identity default). | MVP |
-| AUTH-04 | Accounts can be locked after repeated failed login attempts. | MVP |
-| AUTH-05 | Authorization is permission-based, not role-name-based in business logic. | MVP |
-| AUTH-06 | Roles are tenant-scoped collections of permissions. | MVP |
-| AUTH-07 | Users can be assigned one or more roles. | MVP |
-| AUTH-08 | Inactive/suspended users cannot authenticate. | MVP |
-| AUTH-09 | All security-sensitive actions (login, logout, role change, permission change) are audited. | MVP |
-| AUTH-10 | Token refresh mechanism is implemented. | MVP |
-| AUTH-11 | Two-factor authentication (2FA) is out of MVP scope but the design must not preclude it. | Post-MVP |
+| AUTH-01 | Email + password authentication with JWT tokens. | MVP |
+| AUTH-02 | Token refresh mechanism. | MVP |
+| AUTH-03 | Account lockout after repeated failures (configurable threshold). | MVP |
+| AUTH-04 | Authorization is **permission-based** in all business code — not role-name-based. | MVP |
+| AUTH-05 | Roles are tenant-scoped named groups of permissions. | MVP |
+| AUTH-06 | Users can hold multiple roles. Permissions are unioned across roles. | MVP |
+| AUTH-07 | Branch/warehouse access is restricted per user. | MVP |
+| AUTH-08 | Inactive/suspended users cannot authenticate or call APIs. | MVP |
+| AUTH-09 | All security events (login, logout, failed auth, role/permission change) are audited. | MVP |
+| AUTH-10 | Two-factor authentication (2FA/TOTP) — post-MVP but design must allow it. | Post-MVP |
 
 ---
 
-### 2.3 Master Data — Products
+### 2.3 Multi-Currency (Universal — Required from Day 1)
 
 | ID | Requirement | Priority |
 |---|---|---|
-| PROD-01 | Products are tenant-scoped. | MVP |
-| PROD-02 | Each product has: code, name, description, category, primary unit of measure, secondary unit (optional), product type (raw material / finished / trading), status (active/inactive). | MVP |
-| PROD-03 | Products support attributes relevant to plastic trading: material grade, colour/type, brand/manufacturer, HSN code (for GST), specification/size. | MVP |
-| PROD-04 | Units of measure are configurable per tenant (e.g., KG, MT, PCS, BAG, BOX). | MVP |
-| PROD-05 | Product categories are tenant-configurable with a tree structure (max 3 levels). | MVP |
-| PROD-06 | Duplicate product codes within a tenant are prevented. | MVP |
-| PROD-07 | Product deactivation is soft-delete. Existing transactions retain the historical product reference. | MVP |
-| PROD-08 | Product price lists are not in MVP core — pricing is entered at the transaction line level. | MVP |
-| PROD-09 | Barcode / QR code field exists on product for future scanning support. | MVP |
-
-**OPEN DECISIONS:** See DECISIONS.md — PRODUCT section (grade tracking, weight vs piece count, secondary units).
+| CURR-01 | Every tenant has a configured **base currency** (e.g., INR for India). | MVP |
+| CURR-02 | All monetary database columns store a **currency code** alongside the amount. | MVP |
+| CURR-03 | Foreign currency transactions record the **exchange rate** at time of transaction. | MVP |
+| CURR-04 | Reports show amounts in base currency; original foreign currency amount is preserved. | MVP |
+| CURR-05 | Exchange rate management (manual entry; automatic feed is post-MVP). | MVP |
+| CURR-06 | Currency rounding rules are configurable per currency. | MVP |
 
 ---
 
-### 2.4 Master Data — Customers and Suppliers (Parties)
+### 2.4 Multi-Country Tax Engine (Universal)
 
 | ID | Requirement | Priority |
 |---|---|---|
-| PARTY-01 | Customers and suppliers are tenant-scoped. | MVP |
-| PARTY-02 | A party can be both a customer and a supplier (common in trading). | MVP |
-| PARTY-03 | Required fields: code, name, type (customer/supplier/both), status. | MVP |
-| PARTY-04 | Contact fields: phone, email, address (line1, line2, city, state, pincode, country). | MVP |
-| PARTY-05 | Tax fields: GSTIN, PAN. | MVP |
-| PARTY-06 | Financial fields: credit limit, payment terms (days), default payment method. | MVP |
-| PARTY-07 | Multiple contact persons per party. | MVP |
-| PARTY-08 | Multiple addresses per party (billing, shipping). | MVP |
-| PARTY-09 | Duplicate GSTIN within a tenant must be flagged/warned. | MVP |
-| PARTY-10 | Soft delete / deactivation. | MVP |
+| TAX-01 | The tax engine is pluggable — supports any country's tax model through configuration. | MVP (design) |
+| TAX-02 | **GST India:** CGST, SGST, IGST, CESS; HSN/SAC codes; place-of-supply; configurable rates. | MVP |
+| TAX-03 | **VAT/International:** Configurable tax types, rates, and applicability rules per country. | MVP (framework), Post-MVP (specific countries) |
+| TAX-04 | Tax rules are **effective-dated** — rate changes do not retroactively affect posted documents. | MVP |
+| TAX-05 | All tax calculations are **server-side**; clients only display results. | MVP |
+| TAX-06 | Tax is configured at tenant level with product-level overrides (HSN-based). | MVP |
+| TAX-07 | Tax reports are per tax period, per tax type. | MVP |
+| TAX-08 | e-Invoicing (IRN/QR) integration — post-MVP. Requires GST portal API access. | Post-MVP |
+| TAX-09 | GSTR filing support — post-MVP. | Post-MVP |
+| TAX-10 | Withholding Tax / TDS — post-MVP (requires statutory expert verification). | Post-MVP |
 
 ---
 
-### 2.5 Purchase-to-Pay
+### 2.5 Audit (Universal)
 
 | ID | Requirement | Priority |
 |---|---|---|
-| PUR-01 | Purchase Order (PO) is optional. A GRN can be created without a PO for spot purchases. | MVP |
-| PUR-02 | PO states: Draft, Confirmed, Partially Received, Fully Received, Cancelled. | MVP |
-| PUR-03 | Goods Receipt Note (GRN) records the physical receipt of goods. | MVP |
-| PUR-04 | GRN line quantities may differ from PO line quantities (over/under receipt — see DECISIONS.md). | MVP |
-| PUR-05 | GRN posting creates immutable inventory IN movements in the stock ledger. | MVP |
-| PUR-06 | Purchase Invoice is created against one or more GRNs. | MVP |
-| PUR-07 | Purchase Invoice states: Draft, Posted, Partially Paid, Fully Paid, Cancelled. | MVP |
-| PUR-08 | Posting a Purchase Invoice creates a Supplier Payable. | MVP |
-| PUR-09 | Supplier Payment settles one or more supplier payables. | MVP |
-| PUR-10 | Posted Purchase Invoices and GRNs cannot be silently edited. Cancellation or adjustment flows only. | MVP |
-| PUR-11 | Invoice number uniqueness is enforced per supplier per tenant (to prevent duplicate entry). | MVP |
-| PUR-12 | Tax (GST) components are captured per line. Server calculates totals. | MVP |
-| PUR-13 | Supplier returns / purchase credit notes are in MVP scope. | MVP |
+| AUD-01 | Every critical mutation creates an immutable audit event. | MVP |
+| AUD-02 | Audit captures: tenant, actor, timestamp, action, entity, entity ID, source, before/after summary. | MVP |
+| AUD-03 | Audit records are never deleted or modified by any user, including platform admins. | MVP |
+| AUD-04 | Authorized users can search audit logs with filters (date, user, action, entity). | MVP |
+| AUD-05 | Sensitive data (passwords, tokens, full card numbers) never appears in audit records. | MVP |
 
 ---
 
-### 2.6 Inventory / Stock Ledger
+### 2.6 Documents and Notifications (Universal)
 
 | ID | Requirement | Priority |
 |---|---|---|
-| INV-01 | Stock quantity is derived exclusively from the stock movement ledger. No mutable StockQty field is used as the source of truth. | MVP |
-| INV-02 | Each movement record: tenant, warehouse, product, unit, movement type, quantity (signed or typed), reference document, date, user, reason, timestamp. | MVP |
-| INV-03 | Movement types: PurchaseReceipt, SalesIssue, WarehouseTransferIn, WarehouseTransferOut, StockAdjustmentIn, StockAdjustmentOut, OpeningBalance, ReturnIn, ReturnOut. | MVP |
-| INV-04 | Movement records are immutable once created. Errors corrected via reversal movements. | MVP |
-| INV-05 | Warehouse transfer creates a paired OUT (source) and IN (destination) movement. | MVP |
-| INV-06 | Stock adjustments require a reason code and an authorized approver (permission-based). | MVP |
-| INV-07 | Negative stock: configurable per tenant (allow / warn / block) — see DECISIONS.md. | MVP |
-| INV-08 | Stock position (current balance) is calculated from movements; can be calculated for any date. | MVP |
-| INV-09 | Stock movement report is filterable by product, warehouse, date range, movement type. | MVP |
-| INV-10 | Opening balance entry is supported for go-live data migration. | MVP |
-
----
-
-### 2.7 Order-to-Cash / Sales
-
-| ID | Requirement | Priority |
-|---|---|---|
-| SALE-01 | Quotation is optional in MVP. | MVP |
-| SALE-02 | Sales Order states: Draft, Confirmed, Partially Delivered, Fully Delivered, Cancelled. | MVP |
-| SALE-03 | Delivery / Issue note triggers inventory OUT movements. | MVP |
-| SALE-04 | Sales Invoice is generated against one or more delivery notes. | MVP |
-| SALE-05 | Sales Invoice states: Draft, Posted, Partially Paid, Fully Paid, Cancelled. | MVP |
-| SALE-06 | Posting a Sales Invoice creates a Customer Receivable. | MVP |
-| SALE-07 | Customer credit limit check at time of order/invoice (configurable — warn or block). | MVP |
-| SALE-08 | Pricing is entered at line level. Discounts are line-level percentage or flat amount. | MVP |
-| SALE-09 | Tax (GST) components are calculated server-side per line. | MVP |
-| SALE-10 | Sales returns / credit notes are in MVP scope. | MVP |
-| SALE-11 | Posted Sales Invoices cannot be silently edited. Cancellation or credit note flows only. | MVP |
-| SALE-12 | Invoice numbering is sequential per tenant, configurable prefix/suffix. | MVP |
-
----
-
-### 2.8 Customer Receipts and Supplier Payments
-
-| ID | Requirement | Priority |
-|---|---|---|
-| PAY-01 | Customer receipts can be allocated to one or more outstanding invoices. | MVP |
-| PAY-02 | Supplier payments can be allocated to one or more outstanding invoices. | MVP |
-| PAY-03 | Partial allocation is supported. | MVP |
-| PAY-04 | Overpayment handling: advance/credit balance — see DECISIONS.md. | MVP |
-| PAY-05 | Payment methods: Cash, Bank Transfer, Cheque, UPI, Other (configurable). | MVP |
-| PAY-06 | Payment reference (cheque number, UTR, etc.) is captured. | MVP |
-| PAY-07 | Payment reversal is supported with audit. | MVP |
-| PAY-08 | Outstanding receivable and payable balances are server-calculated (not a mutable field). | MVP |
-
----
-
-### 2.9 Expenses
-
-| ID | Requirement | Priority |
-|---|---|---|
-| EXP-01 | Expense categories are tenant-configurable. | MVP |
-| EXP-02 | Required fields: date, amount, category, payment method, description. | MVP |
-| EXP-03 | Optional fields: vendor/payee, reference, attachment. | MVP |
-| EXP-04 | Expense approval workflow is optional in MVP (configurable). | Post-MVP |
-| EXP-05 | Expenses are audited. | MVP |
-| EXP-06 | Expense report filterable by date, category, payment method. | MVP |
-
----
-
-### 2.10 Finance Foundation
-
-| ID | Requirement | Priority |
-|---|---|---|
-| FIN-01 | Chart of accounts is supported (basic — asset, liability, income, expense, equity). | MVP |
-| FIN-02 | Journal entries are created for posted documents (purchase invoice, sales invoice, payment, receipt). | MVP |
-| FIN-03 | Every posted journal must be balanced (debits = credits). | MVP |
-| FIN-04 | Posted journals cannot be edited — reversal only. | MVP |
-| FIN-05 | Full double-entry accounting (trial balance, P&L, balance sheet) is post-MVP but the foundation must support it. | Post-MVP |
-
----
-
-### 2.11 Tax / GST
-
-| ID | Requirement | Priority |
-|---|---|---|
-| TAX-01 | Tax configuration is tenant-level and versioned/effective-dated. | MVP |
-| TAX-02 | GST components (CGST, SGST, IGST, CESS where applicable) are supported. | MVP |
-| TAX-03 | HSN code per product for GST classification. | MVP |
-| TAX-04 | Tax is calculated server-side; client only displays results. | MVP |
-| TAX-05 | Place-of-supply logic must be verified by a tax professional before production. | MVP |
-| TAX-06 | GST returns / GSTR filing integration is out of MVP scope. | Post-MVP |
-
----
-
-### 2.12 Reports and Dashboard
-
-| ID | Requirement | Priority |
-|---|---|---|
-| RPT-01 | Stock position report (by product, warehouse, date). | MVP |
-| RPT-02 | Stock movement report. | MVP |
-| RPT-03 | Sales summary report (by date, customer, product). | MVP |
-| RPT-04 | Purchase summary report (by date, supplier, product). | MVP |
-| RPT-05 | Customer outstanding (receivables aging). | MVP |
-| RPT-06 | Supplier outstanding (payables aging). | MVP |
-| RPT-07 | Expense summary. | MVP |
-| RPT-08 | Cash/bank payment summary. | MVP |
-| RPT-09 | Owner dashboard with key metrics (sales, purchases, receivables, payables, stock, expenses). | MVP |
-| RPT-10 | All reports respect tenant, branch, and warehouse permissions. | MVP |
-| RPT-11 | All report values link to source transactions. | MVP |
-| RPT-12 | GST/tax summary reports. | MVP |
-
----
-
-### 2.13 Audit
-
-| ID | Requirement | Priority |
-|---|---|---|
-| AUD-01 | All critical mutations (create/update/delete/state-change) generate an audit event. | MVP |
-| AUD-02 | Audit record captures: tenant, actor, timestamp, action, entity type, entity ID, source (web/mobile/system). | MVP |
-| AUD-03 | Audit records are immutable. | MVP |
-| AUD-04 | Authorized users can search audit logs. | MVP |
-| AUD-05 | Sensitive data (passwords, tokens) is never logged. | MVP |
-
----
-
-### 2.14 Documents and Notifications
-
-| ID | Requirement | Priority |
-|---|---|---|
-| DOC-01 | Invoice PDF generation (GST-compliant fields, pending CA verification). | MVP |
-| DOC-02 | Document attachments (upload/download) with authorization. | MVP |
-| DOC-03 | Documents are never exposed via predictable public URLs. | MVP |
+| DOC-01 | PDF generation for invoices, delivery notes, purchase orders (all business types). | MVP |
+| DOC-02 | Document attachments with authorization — per-entity, per-tenant. | MVP |
+| DOC-03 | Documents never accessible via predictable public URLs. | MVP |
+| DOC-04 | Document storage provider is abstracted (local for MVP; cloud for production). | MVP |
 | NOTIF-01 | In-app notifications. | MVP |
 | NOTIF-02 | Email notifications (transactional). | MVP |
 | NOTIF-03 | SMS/WhatsApp notifications. | Post-MVP |
+| NOTIF-04 | Notification templates are tenant-configurable (content, language). | Post-MVP |
 
 ---
 
-## 3. Non-Functional Requirements
+### 2.7 Reporting and Dashboard (Universal)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| RPT-01 | Reporting layer is separate from transactional layer (read-optimized queries). | MVP |
+| RPT-02 | All reports respect tenant, branch, warehouse, and user permissions. | MVP |
+| RPT-03 | Report values link to underlying source transactions. | MVP |
+| RPT-04 | Business-type-aware dashboard — shows metrics relevant to the active business type. | MVP (Trading), Wave 2+ (others) |
+| RPT-05 | Reports do not load entire datasets into application memory — server-side aggregation. | MVP |
+
+---
+
+### 2.8 Customization Engine (Platform-Level)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| CUST-01 | Tenants can add custom fields to entities (within safe limits). | Phase 14 |
+| CUST-02 | Tenants can rename labels (field names, module names) without code changes. | Phase 14 |
+| CUST-03 | Tenants can configure document templates (invoice layout, letterhead). | Phase 14 |
+| CUST-04 | Tenants can configure approval workflows (constrained — no arbitrary code). | Phase 14 |
+| CUST-05 | Core identity, security, inventory, accounting, and tax invariants cannot be disabled by customization. | Phase 14 |
+
+---
+
+### 2.9 AI Business Assistant (Platform-Level)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| AI-01 | AI assistant answers business questions using authorized application/reporting tools. | Phase 17 |
+| AI-02 | AI has no direct database access. | Phase 17 |
+| AI-03 | AI is read-only in initial release. Write operations require human confirmation in future. | Phase 17 |
+| AI-04 | AI tool calls are audited and tenant-isolated. | Phase 17 |
+| AI-05 | AI understands the active business type and adapts its queries accordingly. | Phase 17 |
+
+---
+
+### 2.10 SaaS Subscription and Platform Administration
+
+| ID | Requirement | Priority |
+|---|---|---|
+| SAAS-01 | Subscription plans gate which business-type module sets and features are available. | Phase 15 |
+| SAAS-02 | Tenant lifecycle: Trial → Active → Suspended → Cancelled. | Phase 15 |
+| SAAS-03 | Platform admin portal is completely separate from tenant application. | Phase 15 |
+| SAAS-04 | Billing integration is abstracted (Stripe, Razorpay, or other provider configurable). | Phase 15 |
+| SAAS-05 | Usage limits (number of users, transactions, storage) are enforceable per plan. | Phase 15 |
+
+---
+
+## 3. Trading / Wholesale Module Requirements
+
+*(The first complete business-type implementation — MVP)*
+
+---
+
+### 3.1 Master Data
+
+See original REQUIREMENTS.md sections 2.3 (Products), 2.4 (Parties) — these now live under the Trading module set.
+
+Additional confirmed decisions:
+- Products tracked **by weight** (KG/MT) primarily — decimal quantities required.
+- Financial year: **January to December** (calendar year).
+
+---
+
+### 3.2 Purchase-to-Pay
+*(See REQUIREMENTS.md v0.1 section 2.5 — unchanged)*
+
+### 3.3 Inventory / Stock Ledger
+*(See REQUIREMENTS.md v0.1 section 2.6 — unchanged)*
+
+### 3.4 Order-to-Cash / Sales
+*(See REQUIREMENTS.md v0.1 section 2.7 — unchanged)*
+
+### 3.5 Payments, Receivables, Payables, Expenses
+*(See REQUIREMENTS.md v0.1 sections 2.8, 2.9 — unchanged)*
+
+### 3.6 Finance Foundation
+*(See REQUIREMENTS.md v0.1 section 2.10 — unchanged)*
+
+---
+
+## 4. Retail / POS Module Requirements (Wave 2)
+
+| ID | Requirement |
+|---|---|
+| POS-01 | Counter-based Point of Sale for quick item scanning and billing. |
+| POS-02 | Barcode/QR scan support for products. |
+| POS-03 | Multiple payment methods per transaction (split payment). |
+| POS-04 | Cash drawer management, shift open/close. |
+| POS-05 | Real-time inventory deduction per POS sale. |
+| POS-06 | Customer loyalty points (optional per tenant). |
+| POS-07 | Promotions and discounts configurable per product/category/date. |
+| POS-08 | Returns and exchanges at POS. |
+| POS-09 | End-of-day / Z-report for the cashier. |
+| POS-10 | Offline mode for POS (sync when reconnected) — to be designed. |
+
+---
+
+## 5. Manufacturing Module Requirements (Wave 2)
+
+| ID | Requirement |
+|---|---|
+| MFG-01 | Bill of Materials (BOM) — multi-level, version-controlled. |
+| MFG-02 | Production Orders linked to Sales Orders or independent. |
+| MFG-03 | Material Requisition from warehouse to production floor. |
+| MFG-04 | Work in Progress (WIP) tracking by production order. |
+| MFG-05 | Finished Goods Receipt from production into warehouse. |
+| MFG-06 | Scrap/by-product handling in production. |
+| MFG-07 | Production Cost Sheet (material + labour + overhead). |
+| MFG-08 | Quality Check (basic pass/fail per production batch). |
+| MFG-09 | Machine/work center management (basic). |
+
+---
+
+## 6. Service Business Module Requirements (Wave 3)
+
+| ID | Requirement |
+|---|---|
+| SVC-01 | Service Contracts / Agreements with billing terms. |
+| SVC-02 | Project phases and milestones. |
+| SVC-03 | Timesheet / time tracking per employee per project. |
+| SVC-04 | Service invoicing: by time, by milestone, or fixed fee. |
+| SVC-05 | Expense reimbursement linked to project. |
+| SVC-06 | Resource utilization reports. |
+| SVC-07 | Retainer billing (recurring invoices). |
+
+---
+
+## 7. Restaurant / F&B Module Requirements (Wave 3)
+
+| ID | Requirement |
+|---|---|
+| RES-01 | Table management with floor plan and status (Free/Occupied/Reserved). |
+| RES-02 | KOT (Kitchen Order Ticket) generation per table. |
+| RES-03 | Menu management with categories, items, prices, variants. |
+| RES-04 | Recipe/Ingredient costing per menu item. |
+| RES-05 | Inventory deduction based on recipe when item is sold. |
+| RES-06 | Counter/takeaway POS. |
+| RES-07 | Shift open/close and cash management. |
+| RES-08 | Swiggy/Zomato integration (post-Wave 3). |
+| RES-09 | GST on restaurant bills (dine-in vs takeaway rates — CA verify). |
+
+---
+
+## 8. Real Estate Module Requirements (Wave 4)
+
+| ID | Requirement |
+|---|---|
+| RE-01 | Property master (buildings, floors, units/flats/plots). |
+| RE-02 | Tenant/Lessee master and lease agreements. |
+| RE-03 | Rent schedules (monthly/quarterly/annual). |
+| RE-04 | Rent collection and reminder automation. |
+| RE-05 | Maintenance requests and work orders. |
+| RE-06 | Society/HOA accounting (maintenance charges, sinking fund). |
+| RE-07 | NOC and document management per unit. |
+| RE-08 | Utility billing (electricity, water — meter-based). |
+
+---
+
+## 9. Logistics / Transport Module Requirements (Wave 4)
+
+| ID | Requirement |
+|---|---|
+| LOG-01 | Vehicle/Fleet master (type, registration, capacity). |
+| LOG-02 | Driver master. |
+| LOG-03 | Trip/Consignment management. |
+| LOG-04 | Freight billing (per trip, per KG, per KM, per unit). |
+| LOG-05 | Fuel management (fill-up records, mileage). |
+| LOG-06 | Vehicle maintenance scheduling and records. |
+| LOG-07 | Proof of Delivery (POD) capture. |
+| LOG-08 | Route planning (basic). |
+
+---
+
+## 10. Payroll Module Requirements (Wave 5)
+
+| ID | Requirement |
+|---|---|
+| PAY-01 | Employee master (profile, designation, department, bank details). |
+| PAY-02 | Salary structure with configurable components (Basic, HRA, DA, allowances). |
+| PAY-03 | Statutory deductions: PF, ESI, PT, TDS — India (requires CA verification). |
+| PAY-04 | Attendance and leave management (leave types, accrual, encashment). |
+| PAY-05 | Monthly payroll processing with payslip generation. |
+| PAY-06 | Bank payment file generation. |
+| PAY-07 | Form 16 / statutory reports. |
+| PAY-08 | Multi-country payroll (country-specific compliance modules). |
+
+---
+
+## 11. Asset Management Module Requirements (Wave 5)
+
+| ID | Requirement |
+|---|---|
+| AST-01 | Asset master (type, category, location, purchase details). |
+| AST-02 | Depreciation calculation (straight-line and WDV methods). |
+| AST-03 | Asset register — auditable per branch. |
+| AST-04 | Asset disposal and write-off with financial effect. |
+| AST-05 | Preventive maintenance schedule and records. |
+| AST-06 | Insurance policy tracking per asset. |
+
+---
+
+## 12. Non-Functional Requirements
 
 | ID | Requirement | Target |
 |---|---|---|
-| NFR-01 | API response P95 < 500ms under normal load. | MVP |
-| NFR-02 | Report queries < 3 seconds on 2 years of realistic data. | MVP |
-| NFR-03 | System supports at least 50 concurrent users per tenant. | MVP |
-| NFR-04 | All API endpoints are authenticated unless explicitly public. | MVP |
-| NFR-05 | HTTPS is enforced everywhere. | MVP |
-| NFR-06 | Database backups are automated and tested. | MVP |
-| NFR-07 | Application logs are structured and queryable. | MVP |
-| NFR-08 | Health check endpoints exist for infrastructure monitoring. | MVP |
-| NFR-09 | Schema changes must be versioned via EF Core migrations. | MVP |
-| NFR-10 | Build and tests run in CI on every push. | MVP |
+| NFR-01 | API response P95 < 500ms under normal load | MVP |
+| NFR-02 | Report queries < 3s on 2 years of realistic data | MVP |
+| NFR-03 | System supports 100+ concurrent users per tenant | MVP |
+| NFR-04 | All API endpoints are authenticated unless explicitly public | MVP |
+| NFR-05 | HTTPS enforced everywhere | MVP |
+| NFR-06 | Automated database backups, tested recovery | MVP |
+| NFR-07 | Structured logging, queryable | MVP |
+| NFR-08 | Health check endpoints for monitoring | MVP |
+| NFR-09 | Schema changes versioned via EF Core migrations | MVP |
+| NFR-10 | Build and tests run in CI on every push | MVP |
+| NFR-11 | Multi-currency capable from database layer day 1 | MVP |
+| NFR-12 | Business-type module activation is zero-downtime per tenant | Phase 14 |
 
 ---
 
-## 4. Constraints
+## 13. Confirmed Owner Decisions (from Phase 0 interview)
 
-- Technology stack is fixed: ASP.NET Core / .NET 10, SQL Server, EF Core, Angular, .NET MAUI.
-- Architecture is fixed: Clean Architecture + Modular Monolith.
-- No microservices without a measured, justified requirement.
-- Indian GST rules — verified by a qualified CA before production use.
-- No arbitrary code execution in tenant-configurable workflows.
-
----
-
-## 5. Open Items Requiring Owner Input
-
-See `docs/DECISIONS.md` for the full decision table.
-
-Critical decisions needed before Phase 2 (Database):
-1. Negative stock policy (allow/warn/block).
-2. Weight vs piece count tracking — are products sold by weight (KG) or pieces?
-3. Over/under receipt tolerance on GRN.
-4. Overpayment handling (advance/credit balance).
-5. Financial year (April–March or calendar year?).
-6. Invoice numbering format per document type.
-7. Company GSTIN and GST registration details.
-8. Chart of accounts starting template.
+| Decision | Answer |
+|---|---|
+| Supported business types | All 10 types (see Section 2) |
+| Business-type configuration | Tenant selects at signup; UI/workflows adapt automatically |
+| Universal modules | Purchase-to-Pay, Inventory, Order-to-Cash, POS, Manufacturing, Service/Project, Payroll, Assets, GST/Tax, Multi-currency |
+| Product quantity tracking (Trading) | By weight — KG/MT; decimal quantities |
+| Negative stock policy | Warn but allow |
+| Financial year | January to December (calendar year) |
 
 ---
 
-*Document owner: Business Owner / Product Owner*
-*Next review: After Phase 0B decisions are answered*
+*Document owner: Engineering Team + Business Owner*
+*Tax rules: Verified by qualified CA per jurisdiction before production*
+*Version 0.2: Expanded to full multi-business-type SaaS platform*

@@ -1,6 +1,6 @@
-# Decisions Log — Business Management SaaS
+# Decisions Log — Business Management SaaS Platform
 
-**Version:** 0.1 (Phase 0 — Discovery)
+**Version:** 0.2 (Revised — Multi-Business-Type Platform)
 **Date:** 2026-10-12
 **Status:** Open decisions must be answered before the relevant phase begins
 
@@ -237,6 +237,14 @@
 | DEC-CLOSED-05 | Authorization: permission-based, not role-name-based in business code | Flexibility, avoids role explosion | 2026-10-12 |
 | DEC-CLOSED-06 | No arbitrary code execution in tenant workflows | Security invariant | 2026-10-12 |
 | DEC-CLOSED-07 | All financial calculations server-side | Integrity, auditability, multi-client correctness | 2026-10-12 |
+| DEC-CLOSED-08 | Platform supports ALL business types (not plastic trading only) | Owner confirmed: Plastic/Raw Material Trading, Wholesale/Distribution, Retail/POS, Manufacturing, Services, Restaurant/F&B, Real Estate, Logistics, Agriculture, Import/Export | 2026-10-12 |
+| DEC-CLOSED-09 | Business type configuration: tenant selects at signup; UI/workflows adapt automatically | Owner confirmed | 2026-10-12 |
+| DEC-CLOSED-10 | Universal modules include: Purchase-to-Pay, Inventory, Sales, POS, Manufacturing, Service/Project, Payroll, Assets, GST/Tax India, Multi-currency, VAT/International | Owner confirmed | 2026-10-12 |
+| DEC-CLOSED-11 | Trading module: Products tracked by weight (KG/MT); decimal quantities | Owner confirmed | 2026-10-12 |
+| DEC-CLOSED-12 | Negative stock policy: Warn but allow (default) | Owner confirmed | 2026-10-12 |
+| DEC-CLOSED-13 | Financial year: January to December (calendar year) | Owner confirmed | 2026-10-12 |
+| DEC-CLOSED-14 | Multi-currency: required from database schema day 1 | Architectural necessity for international SaaS | 2026-10-12 |
+| DEC-CLOSED-15 | Payroll is Wave 5 (not MVP) — requires statutory expert verification | Legal/compliance risk; statutory rules vary by country | 2026-10-12 |
 
 ---
 

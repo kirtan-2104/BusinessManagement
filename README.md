@@ -1,12 +1,19 @@
-# Business Management SaaS
+# Business Management SaaS Platform
 
-> Plastic Trading MVP → Configurable Multi-Tenant SaaS Platform
+> All-in-One Configurable Multi-Tenant Business Management SaaS
+> Plastic Trading MVP → Any SME Business Type via Configuration
 
 ---
 
-## Project Summary
+## Platform Summary
 
-A production-grade, multi-tenant Business Management SaaS built with:
+A **horizontal SaaS platform** — one codebase, configurable for any SME business type.
+Each tenant selects their business type at signup; the platform adapts modules, workflows, and UI.
+
+**Supported Business Types:**
+Plastic/Raw Material Trading | General Wholesale/Distribution | Retail/POS |
+Manufacturing | Service Business | Restaurant/F&B |
+Real Estate/Property | Logistics/Transport | Agriculture/Commodity | Import/Export
 
 | Layer | Technology |
 |---|---|
@@ -15,6 +22,8 @@ A production-grade, multi-tenant Business Management SaaS built with:
 | Web Frontend | Angular |
 | Mobile | .NET MAUI |
 | Architecture | Clean Architecture + Modular Monolith |
+| SaaS Model | Multi-tenant, business-type configurable |
+| API | REST / OpenAPI (API-first) |
 
 ---
 
