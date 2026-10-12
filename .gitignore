@@ -1,0 +1,62 @@
+## .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+## EF Core migrations temp
+*.mdf
+*.ldf
+
+## Node / Angular
+node_modules/
+dist/
+.angular/
+.npm/
+
+## MAUI
+**/*.Designer.cs
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM/
+
+## Environment / secrets — NEVER commit these
+.env
+.env.*
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+secrets.json
+*.pfx
+*.p12
+*.key
+
+## Test results
+TestResults/
+coverage/
+*.trx
+*.coveragexml
+
+## OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## IDE
+.idea/
+.vscode/settings.json
+*.code-workspace
+
+## Logs
+*.log
+logs/
