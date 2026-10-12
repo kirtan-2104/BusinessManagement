@@ -3,11 +3,13 @@ using System.Text.Json;
 using BusinessManagement.Api.Authorization;
 using BusinessManagement.Api.Infrastructure;
 using BusinessManagement.Api.Middleware;
+using BusinessManagement.Modules.MasterData;
 using BusinessManagement.Modules.MasterData.Persistence;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Identity;
 using BusinessManagement.Platform.Identity.Persistence;
 using BusinessManagement.Platform.Identity.Services;
+using BusinessManagement.Platform.Tenancy;
 using BusinessManagement.Platform.Tenancy.Persistence;
 using BusinessManagement.SharedKernel.Application;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -37,8 +39,10 @@ builder.Services.AddDbContext<AuditDbContext>(options =>
 builder.Services.AddDbContext<MasterDataDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 
-// Identity & Auth Platform Services
+// Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
+builder.Services.AddTenancyPlatform();
+builder.Services.AddMasterDataServices();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

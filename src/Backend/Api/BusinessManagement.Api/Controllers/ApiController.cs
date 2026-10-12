@@ -27,4 +27,10 @@ public abstract class ApiController : ControllerBase
 
     protected ActionResult<ApiResponse> FailResponse(string code, string message, int statusCode = 400) =>
         StatusCode(statusCode, ApiResponse.Fail(code, message));
+
+    protected ActionResult<ApiResponse<T>> FailResponse<T>(string code, string message, int statusCode = 400) =>
+        StatusCode(statusCode, ApiResponse<T>.Fail(code, message));
+
+    protected ActionResult<ApiResponse<IReadOnlyList<T>>> PagedFailResponse<T>(string code, string message, int statusCode = 400) =>
+        StatusCode(statusCode, ApiResponse<IReadOnlyList<T>>.Fail(code, message));
 }

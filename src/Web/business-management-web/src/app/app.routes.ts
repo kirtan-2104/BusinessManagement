@@ -25,6 +25,35 @@ export const routes: Routes = [
     loadComponent: () => import('./features/admin/roles.component').then(m => m.RolesComponent)
   },
   {
+    path: 'products',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PRODUCT_VIEW' },
+    loadComponent: () => import('./features/master-data/products.component').then(m => m.ProductsComponent)
+  },
+  {
+    path: 'parties',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PARTY_VIEW' },
+    loadComponent: () => import('./features/master-data/parties.component').then(m => m.PartiesComponent)
+  },
+  {
+    path: 'categories',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PRODUCT_VIEW' },
+    loadComponent: () => import('./features/master-data/categories.component').then(m => m.CategoriesComponent)
+  },
+  {
+    path: 'units',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PRODUCT_VIEW' },
+    loadComponent: () => import('./features/master-data/units.component').then(m => m.UnitsComponent)
+  },
+  {
+    path: 'locations',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/master-data/locations.component').then(m => m.LocationsComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

@@ -111,6 +111,41 @@ public class Product : Entity<Guid>, ITenantScopedEntity, IAuditableEntity, ISof
         AttributesJson = string.IsNullOrWhiteSpace(attributesJson) ? "{}" : attributesJson;
     }
 
+    public void UpdateDetails(
+        string name,
+        string? description,
+        Guid? categoryId,
+        string? hsnCode,
+        decimal gstRatePercent,
+        bool allowNegativeStock)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Product name cannot be empty.", nameof(name));
+
+        Name = name.Trim();
+        Description = description?.Trim();
+        CategoryId = categoryId;
+        HsnCode = hsnCode?.Trim();
+        GstRatePercent = gstRatePercent;
+        AllowNegativeStock = allowNegativeStock;
+    }
+
+    public decimal? ConvertToSecondaryUnit(decimal baseQuantity)
+    {
+        if (!ConversionFactor.HasValue || ConversionFactor.Value <= 0)
+            return null;
+
+        return Math.Round(baseQuantity / ConversionFactor.Value, 4);
+    }
+
+    public decimal? ConvertToBaseUnit(decimal secondaryQuantity)
+    {
+        if (!ConversionFactor.HasValue || ConversionFactor.Value <= 0)
+            return null;
+
+        return Math.Round(secondaryQuantity * ConversionFactor.Value, 4);
+    }
+
     public void Deactivate() => IsActive = false;
     public void Activate() => IsActive = true;
 }

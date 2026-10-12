@@ -38,12 +38,37 @@ import { AuthService } from '../core/services/auth.service';
       }
 
       <div class="sidebar-section">
-        <span class="section-label">Business Modules</span>
-        <div class="nav-item disabled">
-          <span class="nav-icon">📦</span>
-          <span class="nav-text">Master Data</span>
-          <span class="tag-upcoming">Phase 4</span>
-        </div>
+        <span class="section-label">Master Data</span>
+        @if (canViewProducts()) {
+          <a routerLink="/products" routerLinkActive="active" class="nav-item" id="nav-products">
+            <span class="nav-icon">📦</span>
+            <span class="nav-text">Products & Pricing</span>
+          </a>
+        }
+        @if (canViewParties()) {
+          <a routerLink="/parties" routerLinkActive="active" class="nav-item" id="nav-parties">
+            <span class="nav-icon">👥</span>
+            <span class="nav-text">Parties Directory</span>
+          </a>
+        }
+        @if (canViewProducts()) {
+          <a routerLink="/categories" routerLinkActive="active" class="nav-item" id="nav-categories">
+            <span class="nav-icon">📁</span>
+            <span class="nav-text">Categories</span>
+          </a>
+          <a routerLink="/units" routerLinkActive="active" class="nav-item" id="nav-units">
+            <span class="nav-icon">⚖️</span>
+            <span class="nav-text">Units of Measure</span>
+          </a>
+        }
+        <a routerLink="/locations" routerLinkActive="active" class="nav-item" id="nav-locations">
+          <span class="nav-icon">🏢</span>
+          <span class="nav-text">Branches & Godowns</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
           <span class="nav-icon">🛒</span>
           <span class="nav-text">Procurement</span>
@@ -51,7 +76,7 @@ import { AuthService } from '../core/services/auth.service';
         </div>
         <div class="nav-item disabled">
           <span class="nav-icon">🏭</span>
-          <span class="nav-text">Inventory</span>
+          <span class="nav-text">Inventory Ledger</span>
           <span class="tag-upcoming">Phase 6</span>
         </div>
         <div class="nav-item disabled">
@@ -148,4 +173,6 @@ export class SidebarComponent {
 
   readonly canViewUsers = computed(() => this.authService.hasPermission('USER_VIEW'));
   readonly canManageRoles = computed(() => this.authService.hasPermission('ROLE_MANAGE'));
+  readonly canViewProducts = computed(() => this.authService.hasPermission('PRODUCT_VIEW'));
+  readonly canViewParties = computed(() => this.authService.hasPermission('PARTY_VIEW'));
 }

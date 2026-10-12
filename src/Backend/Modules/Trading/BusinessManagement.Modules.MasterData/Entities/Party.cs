@@ -90,6 +90,48 @@ public class Party : Entity<Guid>, ITenantScopedEntity, IAuditableEntity, ISoftD
         }
     }
 
+    public void UpdateDetails(
+        string name,
+        PartyType partyType,
+        string? billingAddress,
+        string? shippingAddress,
+        string? city,
+        string? state,
+        string? stateCode,
+        string? postalCode,
+        string country = "IND")
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Party name cannot be empty.", nameof(name));
+
+        Name = name.Trim();
+        PartyType = partyType;
+        BillingAddress = billingAddress?.Trim();
+        ShippingAddress = shippingAddress?.Trim();
+        City = city?.Trim();
+        State = state?.Trim();
+        StateCode = stateCode?.Trim();
+        PostalCode = postalCode?.Trim();
+        Country = string.IsNullOrWhiteSpace(country) ? "IND" : country.Trim().ToUpperInvariant();
+    }
+
+    public void UpdateTaxIdentification(string? gstNumber, string? panNumber = null)
+    {
+        GstNumber = gstNumber?.Trim().ToUpperInvariant();
+        if (!string.IsNullOrWhiteSpace(GstNumber) && GstNumber.Length >= 12)
+        {
+            PanNumber = GstNumber.Substring(2, 10);
+            if (string.IsNullOrWhiteSpace(StateCode) && GstNumber.Length >= 2)
+            {
+                StateCode = GstNumber.Substring(0, 2);
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(panNumber))
+        {
+            PanNumber = panNumber.Trim().ToUpperInvariant();
+        }
+    }
+
     public void UpdateContact(string? email, string? phone, string? contactPerson)
     {
         Email = email?.Trim().ToLowerInvariant();
