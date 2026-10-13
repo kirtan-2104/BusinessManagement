@@ -72,4 +72,33 @@ public class SupplierPaymentsController : ApiController
             return FailResponse<SupplierPaymentDto>("OPERATION_INVALID", ex.Message, StatusCodes.Status400BadRequest);
         }
     }
+
+    [HttpPost("{id:guid}/reverse")]
+    [HasPermission("PAYMENT_CANCEL")]
+    [ProducesResponseType(typeof(ApiResponse<SupplierPaymentDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse<SupplierPaymentDto>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<SupplierPaymentDto>), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ApiResponse<SupplierPaymentDto>>> ReversePayment(
+        Guid id,
+        [FromBody] ReverseSupplierPaymentDto dto,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var payment = await _paymentService.ReverseSupplierPaymentAsync(id, dto.Reason, cancellationToken);
+            return OkResponse(payment);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return FailResponse<SupplierPaymentDto>("NOT_FOUND", ex.Message, StatusCodes.Status404NotFound);
+        }
+        catch (ArgumentException ex)
+        {
+            return FailResponse<SupplierPaymentDto>("VALIDATION_ERROR", ex.Message, StatusCodes.Status400BadRequest);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return FailResponse<SupplierPaymentDto>("OPERATION_INVALID", ex.Message, StatusCodes.Status400BadRequest);
+        }
+    }
 }

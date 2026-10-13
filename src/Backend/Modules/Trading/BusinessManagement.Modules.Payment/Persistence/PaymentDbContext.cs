@@ -11,6 +11,8 @@ public class PaymentDbContext : BaseDbContext
     public DbSet<PaymentAllocation> PaymentAllocations => Set<PaymentAllocation>();
     public DbSet<CustomerReceipt> CustomerReceipts => Set<CustomerReceipt>();
     public DbSet<CustomerReceiptAllocation> CustomerReceiptAllocations => Set<CustomerReceiptAllocation>();
+    public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
+    public DbSet<ExpenseEntry> ExpenseEntries => Set<ExpenseEntry>();
 
     public PaymentDbContext(
         DbContextOptions<PaymentDbContext> options,
@@ -36,6 +38,8 @@ public class PaymentDbContext : BaseDbContext
             b.Property(p => p.Currency).HasMaxLength(3).IsRequired();
             b.Property(p => p.ReferenceNumber).HasMaxLength(128);
             b.Property(p => p.Notes).HasMaxLength(512);
+            b.Property(p => p.ReversalReason).HasMaxLength(256);
+            b.Property(p => p.ReversedBy).HasMaxLength(128);
 
             b.HasMany(p => p.Allocations)
                 .WithOne(a => a.SupplierPayment)
@@ -93,6 +97,51 @@ public class PaymentDbContext : BaseDbContext
 
             b.HasIndex(a => new { a.TenantId, a.CustomerReceiptId });
             b.HasIndex(a => new { a.TenantId, a.SalesInvoiceId });
+        });
+
+        modelBuilder.Entity<ExpenseCategory>(b =>
+        {
+            b.ToTable("ExpenseCategories");
+            b.HasKey(c => c.Id);
+            b.Property(c => c.Name).HasMaxLength(128).IsRequired();
+            b.Property(c => c.Code).HasMaxLength(32).IsRequired();
+            b.Property(c => c.Description).HasMaxLength(256);
+
+            b.HasIndex(c => new { c.TenantId, c.Code })
+                .IsUnique()
+                .HasFilter("[IsDeleted] = 0");
+        });
+
+        modelBuilder.Entity<ExpenseEntry>(b =>
+        {
+            b.ToTable("ExpenseEntries");
+            b.HasKey(e => e.Id);
+            b.Property(e => e.ExpenseNumber).HasMaxLength(64).IsRequired();
+            b.Property(e => e.Amount).HasPrecision(18, 2);
+            b.Property(e => e.TaxAmount).HasPrecision(18, 2);
+            b.Property(e => e.TotalAmount).HasPrecision(18, 2);
+            b.Property(e => e.Currency).HasMaxLength(3).IsRequired();
+            b.Property(e => e.PaidTo).HasMaxLength(128);
+            b.Property(e => e.ReferenceNumber).HasMaxLength(128);
+            b.Property(e => e.Description).HasMaxLength(512);
+            b.Property(e => e.ReceiptAttachmentUrl).HasMaxLength(512);
+            b.Property(e => e.ApprovedBy).HasMaxLength(128);
+            b.Property(e => e.CancellationReason).HasMaxLength(256);
+            b.Property(e => e.CancelledBy).HasMaxLength(128);
+
+            b.HasOne(e => e.ExpenseCategory)
+                .WithMany()
+                .HasForeignKey(e => e.ExpenseCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            b.HasIndex(e => new { e.TenantId, e.ExpenseNumber })
+                .IsUnique()
+                .HasFilter("[IsDeleted] = 0");
+
+            b.HasIndex(e => new { e.TenantId, e.BranchId });
+            b.HasIndex(e => new { e.TenantId, e.ExpenseCategoryId });
+            b.HasIndex(e => new { e.TenantId, e.ExpenseDate });
+            b.HasIndex(e => new { e.TenantId, e.Status });
         });
     }
 }

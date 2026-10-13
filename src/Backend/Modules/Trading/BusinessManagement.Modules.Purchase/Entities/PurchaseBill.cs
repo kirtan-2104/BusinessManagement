@@ -146,6 +146,26 @@ public class PurchaseBill : Entity<Guid>, ITenantScopedEntity, IAuditableEntity,
         Status = BalanceDue <= 0m ? PurchaseBillStatus.Paid : PurchaseBillStatus.PartiallyPaid;
     }
 
+    public void ReversePayment(decimal reversedAmount)
+    {
+        if (reversedAmount <= 0)
+            throw new ArgumentException("Reversed amount must be positive.", nameof(reversedAmount));
+        if (reversedAmount > PaidAmount)
+            throw new InvalidOperationException($"Cannot reverse {reversedAmount:F2} which exceeds paid amount {PaidAmount:F2}.");
+
+        PaidAmount = Math.Round(PaidAmount - reversedAmount, 2);
+        BalanceDue = Math.Round(TotalAmount - PaidAmount, 2);
+
+        if (PaidAmount == 0m)
+        {
+            Status = PurchaseBillStatus.Posted;
+        }
+        else
+        {
+            Status = PurchaseBillStatus.PartiallyPaid;
+        }
+    }
+
     public void Cancel()
     {
         if (Status == PurchaseBillStatus.Paid || Status == PurchaseBillStatus.PartiallyPaid)

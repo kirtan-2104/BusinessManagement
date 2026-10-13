@@ -151,12 +151,42 @@ import { AuthService } from '../core/services/auth.service';
         </div>
       }
 
+      @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
+        <div class="sidebar-section">
+          <span class="section-label">Finance & Settlements</span>
+          @if (canViewPayments()) {
+            <a routerLink="/payments/supplier-payments" routerLinkActive="active" class="nav-item" id="nav-supplier-settlements">
+              <span class="nav-icon">💳</span>
+              <span class="nav-text">Supplier Settlements</span>
+            </a>
+          }
+          @if (canViewReceivables()) {
+            <a routerLink="/payments/receivables" routerLinkActive="active" class="nav-item" id="nav-receivables-aging">
+              <span class="nav-icon">📈</span>
+              <span class="nav-text">Receivables & Aging</span>
+            </a>
+          }
+          @if (canViewPayables()) {
+            <a routerLink="/payments/payables" routerLinkActive="active" class="nav-item" id="nav-payables-aging">
+              <span class="nav-icon">📉</span>
+              <span class="nav-text">Payables & Aging</span>
+            </a>
+          }
+          @if (canViewExpenses()) {
+            <a routerLink="/payments/expenses" routerLinkActive="active" class="nav-item" id="nav-expenses">
+              <span class="nav-icon">🧾</span>
+              <span class="nav-text">Expense Vouchers</span>
+            </a>
+          }
+        </div>
+      }
+
       <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
-          <span class="nav-icon">⚙️</span>
-          <span class="nav-text">Production / Manufacturing</span>
-          <span class="tag-upcoming">Phase 8</span>
+          <span class="nav-icon">🏛️</span>
+          <span class="nav-text">General Ledger & CoA</span>
+          <span class="tag-upcoming">Phase 9</span>
         </div>
       </div>
     </aside>
@@ -253,4 +283,7 @@ export class SidebarComponent {
   readonly canViewPayments = computed(() => this.authService.hasPermission('PAYMENT_VIEW'));
   readonly canViewStock = computed(() => this.authService.hasPermission('STOCK_VIEW'));
   readonly canViewSales = computed(() => this.authService.hasPermission('SALES_VIEW'));
+  readonly canViewReceivables = computed(() => this.authService.hasPermission('RECEIVABLE_VIEW'));
+  readonly canViewPayables = computed(() => this.authService.hasPermission('PAYABLE_VIEW'));
+  readonly canViewExpenses = computed(() => this.authService.hasPermission('EXPENSE_VIEW'));
 }

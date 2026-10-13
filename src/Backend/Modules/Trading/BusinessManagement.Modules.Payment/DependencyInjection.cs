@@ -9,6 +9,9 @@ public static class DependencyInjection
     {
         services.AddScoped<IPaymentService, PaymentService>();
         services.AddScoped<ICustomerReceiptService, CustomerReceiptService>();
+        services.AddScoped<IReceivablesService, ReceivablesService>();
+        services.AddScoped<IPayablesService, PayablesService>();
+        services.AddScoped<IExpenseService, ExpenseService>();
         return services;
     }
 }

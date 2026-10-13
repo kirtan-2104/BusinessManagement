@@ -17,6 +17,11 @@ public class SupplierPayment : Entity<Guid>, ITenantScopedEntity, IAuditableEnti
     public string? ReferenceNumber { get; private set; }
     public string? Notes { get; private set; }
 
+    public bool IsReversed { get; private set; }
+    public string? ReversalReason { get; private set; }
+    public DateTime? ReversedAt { get; private set; }
+    public string? ReversedBy { get; private set; }
+
     // Audit fields
     public DateTime CreatedAt { get; set; }
     public string CreatedBy { get; set; } = "SYSTEM";
@@ -29,6 +34,9 @@ public class SupplierPayment : Entity<Guid>, ITenantScopedEntity, IAuditableEnti
     public string? DeletedBy { get; set; }
 
     public IReadOnlyCollection<PaymentAllocation> Allocations => _allocations.AsReadOnly();
+
+    public decimal AllocatedAmount => _allocations.Sum(a => a.AllocatedAmount);
+    public decimal UnallocatedAmount => Amount - AllocatedAmount;
 
     protected SupplierPayment() { }
 
@@ -60,10 +68,13 @@ public class SupplierPayment : Entity<Guid>, ITenantScopedEntity, IAuditableEnti
         Currency = string.IsNullOrWhiteSpace(currency) ? "INR" : currency.Trim().ToUpperInvariant();
         ReferenceNumber = referenceNumber?.Trim();
         Notes = notes?.Trim();
+        IsReversed = false;
     }
 
     public void AddAllocation(Guid purchaseBillId, decimal allocatedAmount)
     {
+        if (IsReversed)
+            throw new InvalidOperationException("Cannot allocate to a reversed supplier payment.");
         if (purchaseBillId == Guid.Empty)
             throw new ArgumentException("PurchaseBillId cannot be empty.", nameof(purchaseBillId));
         if (allocatedAmount <= 0)
@@ -82,6 +93,19 @@ public class SupplierPayment : Entity<Guid>, ITenantScopedEntity, IAuditableEnti
         );
 
         _allocations.Add(allocation);
+    }
+
+    public void Reverse(string reason, string reversedBy)
+    {
+        if (IsReversed)
+            throw new InvalidOperationException("Supplier payment is already reversed.");
+        if (string.IsNullOrWhiteSpace(reason))
+            throw new ArgumentException("Reversal reason is required.", nameof(reason));
+
+        IsReversed = true;
+        ReversalReason = reason.Trim();
+        ReversedBy = string.IsNullOrWhiteSpace(reversedBy) ? "SYSTEM" : reversedBy;
+        ReversedAt = DateTime.UtcNow;
     }
 }
 

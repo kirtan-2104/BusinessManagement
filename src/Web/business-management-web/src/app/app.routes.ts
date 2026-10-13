@@ -75,7 +75,31 @@ export const routes: Routes = [
     path: 'procurement/payments',
     canActivate: [authGuard, permissionGuard],
     data: { permission: 'PAYMENT_VIEW' },
-    loadComponent: () => import('./features/procurement/payments.component').then(m => m.SupplierPaymentsComponent)
+    loadComponent: () => import('./features/payments/supplier-payments.component').then(m => m.SupplierPaymentsComponent)
+  },
+  {
+    path: 'payments/supplier-payments',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYMENT_VIEW' },
+    loadComponent: () => import('./features/payments/supplier-payments.component').then(m => m.SupplierPaymentsComponent)
+  },
+  {
+    path: 'payments/receivables',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'RECEIVABLE_VIEW' },
+    loadComponent: () => import('./features/payments/receivables.component').then(m => m.ReceivablesComponent)
+  },
+  {
+    path: 'payments/payables',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYABLE_VIEW' },
+    loadComponent: () => import('./features/payments/payables.component').then(m => m.PayablesComponent)
+  },
+  {
+    path: 'payments/expenses',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'EXPENSE_VIEW' },
+    loadComponent: () => import('./features/payments/expenses.component').then(m => m.ExpensesComponent)
   },
   {
     path: 'inventory/stock',

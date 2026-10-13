@@ -36,14 +36,24 @@ public record SupplierPaymentDto(
     string PaymentNumber,
     DateTime PaymentDate,
     decimal Amount,
+    decimal AllocatedAmount,
+    decimal UnallocatedAmount,
     string Currency,
     PaymentMethod PaymentMethod,
     string PaymentMethodName,
     string? ReferenceNumber,
     string? Notes,
+    bool IsReversed,
+    string? ReversalReason,
+    DateTime? ReversedAt,
+    string? ReversedBy,
     DateTime CreatedAt,
     string CreatedBy,
     List<PaymentAllocationDto> Allocations
+);
+
+public record ReverseSupplierPaymentDto(
+    string Reason
 );
 
 #region Customer Receipt DTOs

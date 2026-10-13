@@ -131,11 +131,17 @@ public class PaymentService : IPaymentService
             PaymentNumber: payment.PaymentNumber,
             PaymentDate: payment.PaymentDate,
             Amount: payment.Amount,
+            AllocatedAmount: payment.AllocatedAmount,
+            UnallocatedAmount: payment.UnallocatedAmount,
             Currency: payment.Currency,
             PaymentMethod: payment.PaymentMethod,
             PaymentMethodName: payment.PaymentMethod.ToString(),
             ReferenceNumber: payment.ReferenceNumber,
             Notes: payment.Notes,
+            IsReversed: payment.IsReversed,
+            ReversalReason: payment.ReversalReason,
+            ReversedAt: payment.ReversedAt,
+            ReversedBy: payment.ReversedBy,
             CreatedAt: payment.CreatedAt,
             CreatedBy: payment.CreatedBy,
             Allocations: allocDtos
@@ -195,11 +201,17 @@ public class PaymentService : IPaymentService
                 PaymentNumber: payment.PaymentNumber,
                 PaymentDate: payment.PaymentDate,
                 Amount: payment.Amount,
+                AllocatedAmount: payment.AllocatedAmount,
+                UnallocatedAmount: payment.UnallocatedAmount,
                 Currency: payment.Currency,
                 PaymentMethod: payment.PaymentMethod,
                 PaymentMethodName: payment.PaymentMethod.ToString(),
                 ReferenceNumber: payment.ReferenceNumber,
                 Notes: payment.Notes,
+                IsReversed: payment.IsReversed,
+                ReversalReason: payment.ReversalReason,
+                ReversedAt: payment.ReversedAt,
+                ReversedBy: payment.ReversedBy,
                 CreatedAt: payment.CreatedAt,
                 CreatedBy: payment.CreatedBy,
                 Allocations: allocDtos
@@ -207,6 +219,45 @@ public class PaymentService : IPaymentService
         }).ToList();
 
         return new PagedResult<SupplierPaymentDto>(dtos, total, page, pageSize);
+    }
+
+    public async Task<SupplierPaymentDto> ReverseSupplierPaymentAsync(Guid id, string reason, CancellationToken ct = default)
+    {
+        var tenantId = _tenantContext.TenantId;
+        if (tenantId == Guid.Empty)
+            throw new InvalidOperationException("Tenant context is required.");
+
+        var payment = await _db.SupplierPayments
+            .Include(p => p.Allocations)
+            .FirstOrDefaultAsync(p => p.Id == id, ct)
+            ?? throw new KeyNotFoundException($"Supplier payment {id} not found.");
+
+        if (payment.IsReversed)
+            throw new InvalidOperationException($"Supplier payment {payment.PaymentNumber} is already reversed.");
+
+        var reversedBy = _currentUserContext.UserId?.ToString() ?? "SYSTEM";
+
+        // If payment had allocations to purchase bills, reverse them on each bill
+        if (payment.Allocations.Count > 0)
+        {
+            var billIds = payment.Allocations.Select(a => a.PurchaseBillId).Distinct().ToList();
+            var bills = await _purchaseDb.PurchaseBills.Where(b => billIds.Contains(b.Id)).ToDictionaryAsync(b => b.Id, ct);
+
+            foreach (var alloc in payment.Allocations)
+            {
+                if (bills.TryGetValue(alloc.PurchaseBillId, out var bill))
+                {
+                    bill.ReversePayment(alloc.AllocatedAmount);
+                }
+            }
+
+            await _purchaseDb.SaveChangesAsync(ct);
+        }
+
+        payment.Reverse(reason, reversedBy);
+        await _db.SaveChangesAsync(ct);
+
+        return await GetPaymentByIdAsync(payment.Id, ct);
     }
 
     private async Task<string> GeneratePaymentNumberAsync(CancellationToken ct)
