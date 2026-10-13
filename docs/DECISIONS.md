@@ -257,6 +257,8 @@
 | DEC-CLOSED-13 | Financial year: January to December (calendar year) | Owner confirmed | 2026-10-12 |
 | DEC-CLOSED-14 | Multi-currency: required from database schema day 1 | Architectural necessity for international SaaS | 2026-10-12 |
 | DEC-CLOSED-15 | Payroll is Wave 5 (not MVP) — requires statutory expert verification | Legal/compliance risk; statutory rules vary by country | 2026-10-12 |
+| DEC-INV-01 | Authoritative Stock Ledger & Configurable Negative Stock Policy | Balances derived exclusively from immutable StockMovement aggregation (no mutable Product.StockQty). Enforces Product.AllowNegativeStock check before transfers/issues. | 2026-10-13 |
+| DEC-INV-02 | Atomic Inter-Warehouse Transfer Pairs | Warehouse transfers atomically record TransferOut at origin and TransferIn at target in a single transaction, preventing stock loss or drift. | 2026-10-13 |
 
 ---
 

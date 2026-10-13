@@ -78,6 +78,36 @@ export const routes: Routes = [
     loadComponent: () => import('./features/procurement/payments.component').then(m => m.SupplierPaymentsComponent)
   },
   {
+    path: 'inventory/stock',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'STOCK_VIEW' },
+    loadComponent: () => import('./features/inventory/stock-catalog.component').then(m => m.StockCatalogComponent)
+  },
+  {
+    path: 'inventory/ledger',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'STOCK_VIEW' },
+    loadComponent: () => import('./features/inventory/stock-ledger.component').then(m => m.StockLedgerComponent)
+  },
+  {
+    path: 'inventory/transfers',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'STOCK_VIEW' },
+    loadComponent: () => import('./features/inventory/warehouse-transfers.component').then(m => m.WarehouseTransfersComponent)
+  },
+  {
+    path: 'inventory/adjustments',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'STOCK_VIEW' },
+    loadComponent: () => import('./features/inventory/stock-adjustments.component').then(m => m.StockAdjustmentsComponent)
+  },
+  {
+    path: 'inventory/reconciliation',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'STOCK_VIEW' },
+    loadComponent: () => import('./features/inventory/reconciliation.component').then(m => m.ReconciliationComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

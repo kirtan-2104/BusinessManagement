@@ -50,7 +50,7 @@ public class PurchaseToPayLifecycleTests
         var purchaseDb = new PurchaseDbContext(purchOptions, tenantContext, userContext);
         var paymentDb = new PaymentDbContext(payOptions, tenantContext, userContext);
 
-        var stockService = new StockMovementService(inventoryDb, tenantContext, userContext);
+        var stockService = new StockMovementService(inventoryDb, masterDb, tenancyDb, tenantContext, userContext);
         var poService = new PurchaseOrderService(purchaseDb, masterDb, tenancyDb, tenantContext, userContext);
         var grnService = new GoodsReceiptService(purchaseDb, masterDb, tenancyDb, stockService, tenantContext, userContext);
         var billService = new PurchaseBillService(purchaseDb, masterDb, tenancyDb, taxCalc, tenantContext, userContext);
