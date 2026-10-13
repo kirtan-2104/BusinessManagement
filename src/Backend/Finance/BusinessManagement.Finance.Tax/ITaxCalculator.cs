@@ -1,3 +1,5 @@
+using BusinessManagement.Finance.Tax.DTOs;
+
 namespace BusinessManagement.Finance.Tax;
 
 public record TaxCalculationResult(
@@ -19,4 +21,9 @@ public interface ITaxCalculator
         decimal gstRatePercent,
         string? partyStateCode,
         string? branchStateCode);
+
+    TaxCalculationDetail CalculateDetailedTax(
+        TaxCalculationRequest request);
+
+    string? ExtractStateCodeFromGstin(string? gstin);
 }

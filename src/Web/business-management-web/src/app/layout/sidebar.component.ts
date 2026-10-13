@@ -211,12 +211,34 @@ import { AuthService } from '../core/services/auth.service';
         </div>
       }
 
+      @if (canViewTax()) {
+        <div class="sidebar-section">
+          <span class="section-label">Tax & Compliance (GST / VAT)</span>
+          <a routerLink="/tax/configuration" routerLinkActive="active" class="nav-item" id="nav-tax-configuration">
+            <span class="nav-icon">🏛️</span>
+            <span class="nav-text">Tax Configuration</span>
+          </a>
+          <a routerLink="/tax/rates" routerLinkActive="active" class="nav-item" id="nav-tax-rates">
+            <span class="nav-icon">📈</span>
+            <span class="nav-text">Tax Rates & Schedules</span>
+          </a>
+          <a routerLink="/tax/hsn-sac" routerLinkActive="active" class="nav-item" id="nav-hsn-catalog">
+            <span class="nav-icon">🏷️</span>
+            <span class="nav-text">HSN / SAC Catalog</span>
+          </a>
+          <a routerLink="/tax/simulator" routerLinkActive="active" class="nav-item" id="nav-tax-simulator">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-text">Tax Rule Simulator</span>
+          </a>
+        </div>
+      }
+
       <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
-          <span class="nav-icon">🌐</span>
-          <span class="nav-text">Tax Engine (GST / VAT)</span>
-          <span class="tag-upcoming">Phase 10</span>
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Reports & Dashboard</span>
+          <span class="tag-upcoming">Phase 11</span>
         </div>
       </div>
     </aside>
@@ -320,4 +342,5 @@ export class SidebarComponent {
   readonly canViewJournals = computed(() => this.authService.hasPermission('JOURNAL_VIEW'));
   readonly canViewPeriods = computed(() => this.authService.hasPermission('PERIOD_VIEW'));
   readonly canViewLedger = computed(() => this.authService.hasPermission('LEDGER_VIEW'));
+  readonly canViewTax = computed(() => this.authService.hasPermission('TAX_VIEW') || this.authService.hasPermission('ACCOUNT_VIEW'));
 }

@@ -186,6 +186,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/sales/returns.component').then(m => m.ReturnsComponent)
   },
   {
+    path: 'tax/configuration',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'TAX_VIEW' },
+    loadComponent: () => import('./features/tax/tax-configuration.component').then(m => m.TaxConfigurationComponent)
+  },
+  {
+    path: 'tax/rates',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'TAX_VIEW' },
+    loadComponent: () => import('./features/tax/tax-rates.component').then(m => m.TaxRatesComponent)
+  },
+  {
+    path: 'tax/hsn-sac',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'TAX_VIEW' },
+    loadComponent: () => import('./features/tax/hsn-sac-catalog.component').then(m => m.HsnSacCatalogComponent)
+  },
+  {
+    path: 'tax/simulator',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'TAX_VIEW' },
+    loadComponent: () => import('./features/tax/tax-simulator.component').then(m => m.TaxSimulatorComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

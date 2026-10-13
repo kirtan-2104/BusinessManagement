@@ -6,6 +6,7 @@ using BusinessManagement.Api.Middleware;
 using BusinessManagement.Finance.Core;
 using BusinessManagement.Finance.Core.Persistence;
 using BusinessManagement.Finance.Tax;
+using BusinessManagement.Finance.Tax.Persistence;
 using BusinessManagement.Modules.Inventory;
 using BusinessManagement.Modules.Inventory.Persistence;
 using BusinessManagement.Modules.MasterData;
@@ -58,6 +59,8 @@ builder.Services.AddDbContext<SalesDbContext>(options =>
 builder.Services.AddDbContext<PaymentDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<FinanceDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<TaxDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
