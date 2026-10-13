@@ -119,12 +119,44 @@ import { AuthService } from '../core/services/auth.service';
         </div>
       }
 
+      @if (canViewSales() || canViewPayments()) {
+        <div class="sidebar-section">
+          <span class="section-label">Sales & Distribution (O2C)</span>
+          @if (canViewSales()) {
+            <a routerLink="/sales/orders" routerLinkActive="active" class="nav-item" id="nav-sales-orders">
+              <span class="nav-icon">📈</span>
+              <span class="nav-text">Sales Orders</span>
+            </a>
+            <a routerLink="/sales/deliveries" routerLinkActive="active" class="nav-item" id="nav-sales-deliveries">
+              <span class="nav-icon">🚚</span>
+              <span class="nav-text">Dispatch Challans</span>
+            </a>
+            <a routerLink="/sales/invoices" routerLinkActive="active" class="nav-item" id="nav-sales-invoices">
+              <span class="nav-icon">🧾</span>
+              <span class="nav-text">Sales Invoices</span>
+            </a>
+          }
+          @if (canViewPayments()) {
+            <a routerLink="/sales/receipts" routerLinkActive="active" class="nav-item" id="nav-customer-receipts">
+              <span class="nav-icon">💰</span>
+              <span class="nav-text">Customer Receipts</span>
+            </a>
+          }
+          @if (canViewSales()) {
+            <a routerLink="/sales/returns" routerLinkActive="active" class="nav-item" id="nav-sales-returns">
+              <span class="nav-icon">↩️</span>
+              <span class="nav-text">Sales Returns</span>
+            </a>
+          }
+        </div>
+      }
+
       <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
-          <span class="nav-icon">📈</span>
-          <span class="nav-text">Sales & Orders</span>
-          <span class="tag-upcoming">Phase 7</span>
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Production / Manufacturing</span>
+          <span class="tag-upcoming">Phase 8</span>
         </div>
       </div>
     </aside>
@@ -220,4 +252,5 @@ export class SidebarComponent {
   readonly canViewPurchases = computed(() => this.authService.hasPermission('PURCHASE_VIEW'));
   readonly canViewPayments = computed(() => this.authService.hasPermission('PAYMENT_VIEW'));
   readonly canViewStock = computed(() => this.authService.hasPermission('STOCK_VIEW'));
+  readonly canViewSales = computed(() => this.authService.hasPermission('SALES_VIEW'));
 }

@@ -108,6 +108,36 @@ export const routes: Routes = [
     loadComponent: () => import('./features/inventory/reconciliation.component').then(m => m.ReconciliationComponent)
   },
   {
+    path: 'sales/orders',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'SALES_VIEW' },
+    loadComponent: () => import('./features/sales/orders.component').then(m => m.SalesOrdersComponent)
+  },
+  {
+    path: 'sales/deliveries',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'SALES_VIEW' },
+    loadComponent: () => import('./features/sales/deliveries.component').then(m => m.DeliveriesComponent)
+  },
+  {
+    path: 'sales/invoices',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'SALES_VIEW' },
+    loadComponent: () => import('./features/sales/invoices.component').then(m => m.InvoicesComponent)
+  },
+  {
+    path: 'sales/receipts',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYMENT_VIEW' },
+    loadComponent: () => import('./features/sales/receipts.component').then(m => m.ReceiptsComponent)
+  },
+  {
+    path: 'sales/returns',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'SALES_VIEW' },
+    loadComponent: () => import('./features/sales/returns.component').then(m => m.ReturnsComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

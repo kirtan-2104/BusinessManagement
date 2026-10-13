@@ -45,3 +45,61 @@ public record SupplierPaymentDto(
     string CreatedBy,
     List<PaymentAllocationDto> Allocations
 );
+
+#region Customer Receipt DTOs
+
+public record CustomerReceiptAllocationInputDto(
+    Guid SalesInvoiceId,
+    decimal AllocatedAmount
+);
+
+public record CreateCustomerReceiptDto(
+    Guid BranchId,
+    Guid CustomerId,
+    DateTime ReceiptDate,
+    decimal Amount,
+    PaymentMethod PaymentMethod,
+    string Currency = "INR",
+    string? ReferenceNumber = null,
+    string? Notes = null,
+    List<CustomerReceiptAllocationInputDto>? Allocations = null
+);
+
+public record CustomerReceiptAllocationDto(
+    Guid Id,
+    Guid SalesInvoiceId,
+    string? InvoiceNumber,
+    decimal AllocatedAmount
+);
+
+public record CustomerReceiptDto(
+    Guid Id,
+    Guid BranchId,
+    string? BranchName,
+    Guid CustomerId,
+    string? CustomerName,
+    string ReceiptNumber,
+    DateTime ReceiptDate,
+    decimal Amount,
+    decimal AllocatedAmount,
+    decimal UnallocatedAmount,
+    string Currency,
+    PaymentMethod PaymentMethod,
+    string PaymentMethodName,
+    string? ReferenceNumber,
+    string? Notes,
+    bool IsReversed,
+    string? ReversalReason,
+    DateTime? ReversedAt,
+    string? ReversedBy,
+    DateTime CreatedAt,
+    string CreatedBy,
+    List<CustomerReceiptAllocationDto> Allocations
+);
+
+public record ReverseCustomerReceiptDto(
+    string Reason
+);
+
+#endregion
+

@@ -12,6 +12,8 @@ using BusinessManagement.Modules.Payment;
 using BusinessManagement.Modules.Payment.Persistence;
 using BusinessManagement.Modules.Purchase;
 using BusinessManagement.Modules.Purchase.Persistence;
+using BusinessManagement.Modules.Sales;
+using BusinessManagement.Modules.Sales.Persistence;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Identity;
 using BusinessManagement.Platform.Identity.Persistence;
@@ -49,6 +51,8 @@ builder.Services.AddDbContext<InventoryDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<PurchaseDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<SalesDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<PaymentDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 
@@ -59,6 +63,7 @@ builder.Services.AddMasterDataServices();
 builder.Services.AddTaxServices();
 builder.Services.AddInventoryServices();
 builder.Services.AddPurchaseServices();
+builder.Services.AddSalesServices();
 builder.Services.AddPaymentServices();
 
 // JWT Authentication Configuration

@@ -119,10 +119,9 @@
 
 ### DEC-SALE-01: Is Sales Order mandatory before invoice?
 - **Question:** Must a Sales Order always be created before a Sales Invoice, or can invoices be raised directly?
-- **Options:** (A) Order always required. (B) Direct invoice allowed. (C) Configurable per customer or transaction type.
-- **Owner input required:** Does the business create formal orders or mostly raise invoices directly?
-- **Affects:** Sales workflow
-- **Status:** OPEN
+- **Decision:** Option B & C — Sales Order reference is optional on Sales Invoices and Delivery Challans. Both formal Order-to-Challan-to-Invoice workflows and direct spot sales invoices are supported.
+- **Status:** DECIDED
+- **Date:** 2026-10-14
 
 ### DEC-SALE-02: Price list / rate card
 - **Question:** Are there standard price lists per customer, or is every price entered manually at invoice time?
@@ -133,17 +132,15 @@
 
 ### DEC-SALE-03: Credit limit enforcement
 - **Question:** When a customer's credit limit is exceeded, should the system block the transaction or only warn?
-- **Options:** (A) Block — transaction cannot proceed without manager override. (B) Warn — user can proceed with a warning. (C) No credit limit enforcement.
-- **Owner input required:** Current practice when customers exceed credit?
-- **Affects:** Sales Order / Invoice business logic
-- **Status:** OPEN
+- **Decision:** Option A — Block. Customer total exposure is calculated across all unpaid/partially paid sales invoices and active pending sales orders. If `CreditLimit > 0` and total exposure exceeds limit, confirmation and invoice posting are blocked with `InvalidOperationException`.
+- **Status:** DECIDED
+- **Date:** 2026-10-14
 
 ### DEC-SALE-04: Invoice numbering format
 - **Question:** What format should invoice numbers follow?
-- **Options:** (A) Sequential integer (1, 2, 3...). (B) Year-series prefix (INV-2025-001). (C) Configurable prefix + sequential (e.g., ABC/2025-26/001).
-- **Owner input required:** Current invoice numbering used by the business. Must be GST-compliant.
-- **Affects:** Invoice entity, numbering service, GST compliance
-- **Status:** OPEN
+- **Decision:** Option B — Formats follow standard prefix series `SO-yyyyMM-####`, `DN-yyyyMM-####`, `INV-yyyyMM-####`, `SR-yyyyMM-####`, and `CR-yyyyMM-####`, protected with tenant-scoped unique database indexes.
+- **Status:** DECIDED
+- **Date:** 2026-10-14
 
 ---
 
@@ -151,10 +148,9 @@
 
 ### DEC-PAY-01: Overpayment / advance handling
 - **Question:** If a customer pays more than the outstanding invoice amount, what happens to the excess?
-- **Options:** (A) Create a credit balance against the customer (advance/credit note). (B) Block overpayment — must match invoice amount. (C) Allow and store as unallocated advance.
-- **Owner input required:** Does the business accept advances from customers?
-- **Affects:** Payment allocation logic, party balance reporting
-- **Status:** OPEN
+- **Decision:** Option C — The receipt tracks both `AllocatedAmount` and `UnallocatedAmount`. Any payment amount exceeding the selected invoices is preserved as an unallocated customer advance and displayed with a badge on the ledger/receipts UI.
+- **Status:** DECIDED
+- **Date:** 2026-10-14
 
 ### DEC-PAY-02: Post-dated cheque handling
 - **Question:** Does the business accept or issue post-dated cheques? If so, how should they be recorded?

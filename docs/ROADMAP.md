@@ -49,7 +49,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | **Phase 4** | Master Data | Products (with attributes), Categories, Units, Customers, Suppliers, Warehouses, Branches | P1 — DONE |
 | **Phase 5** | Purchase-to-Pay | PO (optional), GRN, Purchase Invoice, Supplier Payment, Supplier Returns | P1 — DONE |
 | **Phase 6** | Inventory and Stock Ledger | Immutable movement ledger, warehouse transfer, adjustment, opening balance, stock reports | P1 — DONE |
-| **Phase 7** | Order-to-Cash / Sales | Quotation, Sales Order, Delivery, Sales Invoice, Customer Receipt, Sales Returns | P1 |
+| **Phase 7** | Order-to-Cash / Sales | Quotation, Sales Order, Delivery, Sales Invoice, Customer Receipt, Sales Returns | P1 — DONE |
 | **Phase 8** | Payments, Receivables, Payables, Expenses | Receipts, payments, allocation, partial payment, reversal, expense management | P1 |
 | **Phase 9** | Finance Foundation | Chart of accounts, journal, balanced entries, reversal, period control | P1 |
 | **Phase 10** | Tax Architecture | Multi-country tax engine, GST (CGST/SGST/IGST), VAT framework, HSN/SAC, effective-dated rules | P1 |
