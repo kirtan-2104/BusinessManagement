@@ -102,6 +102,30 @@ export const routes: Routes = [
     loadComponent: () => import('./features/payments/expenses.component').then(m => m.ExpensesComponent)
   },
   {
+    path: 'finance/accounts',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'ACCOUNT_VIEW' },
+    loadComponent: () => import('./features/finance/chart-of-accounts.component').then(m => m.ChartOfAccountsComponent)
+  },
+  {
+    path: 'finance/journals',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'JOURNAL_VIEW' },
+    loadComponent: () => import('./features/finance/journal-entries.component').then(m => m.JournalEntriesComponent)
+  },
+  {
+    path: 'finance/periods',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PERIOD_VIEW' },
+    loadComponent: () => import('./features/finance/financial-periods.component').then(m => m.FinancialPeriodsComponent)
+  },
+  {
+    path: 'finance/ledger',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'LEDGER_VIEW' },
+    loadComponent: () => import('./features/finance/general-ledger.component').then(m => m.GeneralLedgerComponent)
+  },
+  {
     path: 'inventory/stock',
     canActivate: [authGuard, permissionGuard],
     data: { permission: 'STOCK_VIEW' },

@@ -181,12 +181,42 @@ import { AuthService } from '../core/services/auth.service';
         </div>
       }
 
+      @if (canViewAccounts() || canViewJournals() || canViewPeriods() || canViewLedger()) {
+        <div class="sidebar-section">
+          <span class="section-label">General Ledger & Accounting</span>
+          @if (canViewAccounts()) {
+            <a routerLink="/finance/accounts" routerLinkActive="active" class="nav-item" id="nav-chart-of-accounts">
+              <span class="nav-icon">🏛️</span>
+              <span class="nav-text">Chart of Accounts</span>
+            </a>
+          }
+          @if (canViewJournals()) {
+            <a routerLink="/finance/journals" routerLinkActive="active" class="nav-item" id="nav-journal-entries">
+              <span class="nav-icon">📖</span>
+              <span class="nav-text">Journal Entries</span>
+            </a>
+          }
+          @if (canViewLedger()) {
+            <a routerLink="/finance/ledger" routerLinkActive="active" class="nav-item" id="nav-general-ledger">
+              <span class="nav-icon">⚖️</span>
+              <span class="nav-text">Ledger & Trial Balance</span>
+            </a>
+          }
+          @if (canViewPeriods()) {
+            <a routerLink="/finance/periods" routerLinkActive="active" class="nav-item" id="nav-financial-periods">
+              <span class="nav-icon">📅</span>
+              <span class="nav-text">Fiscal Periods</span>
+            </a>
+          }
+        </div>
+      }
+
       <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
-          <span class="nav-icon">🏛️</span>
-          <span class="nav-text">General Ledger & CoA</span>
-          <span class="tag-upcoming">Phase 9</span>
+          <span class="nav-icon">🌐</span>
+          <span class="nav-text">Tax Engine (GST / VAT)</span>
+          <span class="tag-upcoming">Phase 10</span>
         </div>
       </div>
     </aside>
@@ -286,4 +316,8 @@ export class SidebarComponent {
   readonly canViewReceivables = computed(() => this.authService.hasPermission('RECEIVABLE_VIEW'));
   readonly canViewPayables = computed(() => this.authService.hasPermission('PAYABLE_VIEW'));
   readonly canViewExpenses = computed(() => this.authService.hasPermission('EXPENSE_VIEW'));
+  readonly canViewAccounts = computed(() => this.authService.hasPermission('ACCOUNT_VIEW'));
+  readonly canViewJournals = computed(() => this.authService.hasPermission('JOURNAL_VIEW'));
+  readonly canViewPeriods = computed(() => this.authService.hasPermission('PERIOD_VIEW'));
+  readonly canViewLedger = computed(() => this.authService.hasPermission('LEDGER_VIEW'));
 }

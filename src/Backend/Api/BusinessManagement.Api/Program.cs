@@ -3,6 +3,8 @@ using System.Text.Json;
 using BusinessManagement.Api.Authorization;
 using BusinessManagement.Api.Infrastructure;
 using BusinessManagement.Api.Middleware;
+using BusinessManagement.Finance.Core;
+using BusinessManagement.Finance.Core.Persistence;
 using BusinessManagement.Finance.Tax;
 using BusinessManagement.Modules.Inventory;
 using BusinessManagement.Modules.Inventory.Persistence;
@@ -55,6 +57,8 @@ builder.Services.AddDbContext<SalesDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<PaymentDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<FinanceDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
@@ -65,6 +69,7 @@ builder.Services.AddInventoryServices();
 builder.Services.AddPurchaseServices();
 builder.Services.AddSalesServices();
 builder.Services.AddPaymentServices();
+builder.Services.AddFinanceCore();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

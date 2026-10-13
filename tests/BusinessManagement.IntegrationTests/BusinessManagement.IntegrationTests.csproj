@@ -31,6 +31,7 @@
     <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Sales\BusinessManagement.Modules.Sales.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Trading\BusinessManagement.Modules.Payment\BusinessManagement.Modules.Payment.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Finance\BusinessManagement.Finance.Core\BusinessManagement.Finance.Core.csproj" />
   </ItemGroup>
 
 </Project>
