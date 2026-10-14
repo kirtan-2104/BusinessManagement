@@ -84,7 +84,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | Module Set | Key Deliverables | Status |
 |---|---|---|
 | **Retail / POS** | POS counter, barcode, quick checkout, shift management, loyalty, promotions | **DONE** |
-| **Manufacturing** | BOM/Recipe, Production Orders, WIP, Material Requisition, Finished Goods Receipt, Cost Sheet | In Progress |
+| **Manufacturing** | BOM/Recipe, Production Orders, WIP, Material Requisition, Finished Goods Receipt, Cost Sheet | **DONE** |
 
 ### Wave 3 — Services and Restaurant/F&B
 *Start: 3–6 months post-MVP*

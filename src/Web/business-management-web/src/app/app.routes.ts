@@ -270,6 +270,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/pos/pos-terminal.component').then(m => m.PosTerminalComponent)
   },
   {
+    path: 'manufacturing/boms',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/manufacturing/bom-management.component').then(m => m.BomManagementComponent)
+  },
+  {
+    path: 'manufacturing/orders',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/manufacturing/production-orders.component').then(m => m.ProductionOrdersComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

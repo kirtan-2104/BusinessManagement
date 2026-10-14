@@ -205,6 +205,18 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Manufacturing & WIP</span>
+        <a routerLink="/manufacturing/boms" routerLinkActive="active" class="nav-item" id="nav-mfg-boms" (click)="onNavClick()">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Bills of Materials</span>
+        </a>
+        <a routerLink="/manufacturing/orders" routerLinkActive="active" class="nav-item" id="nav-mfg-orders" (click)="onNavClick()">
+          <span class="nav-icon">🏭</span>
+          <span class="nav-text">Production Orders</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>
