@@ -2,10 +2,12 @@ using BusinessManagement.Api.Authorization;
 using BusinessManagement.Platform.Identity.DTOs;
 using BusinessManagement.Platform.Identity.Services;
 using BusinessManagement.SharedKernel.Application;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BusinessManagement.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/v1/roles")]
 public class RolesController : ControllerBase

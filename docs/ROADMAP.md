@@ -62,7 +62,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | Phase | Name | Key Deliverables | Priority |
 |---|---|---|---|
 | **Phase 16** | Audit, Documents, Notifications | Audit trail, PDF generation, attachments, email/in-app notifications | P1 — DONE |
-| **Phase 18** | Automated QA, Security, Performance | Unit/integration/E2E tests, security review, performance profiling | P1 |
+| **Phase 18** | Automated QA, Security, Performance | Unit/integration/E2E tests, security review, performance profiling | P1 — DONE |
 | **Phase 19** | Deployment and CI/CD | Cloud infrastructure, CI pipeline, staging, secrets management, backups | P1 |
 | **Phase 20** | Production Readiness and Launch | Final audit, smoke tests, runbooks, user guide, CA tax verification sign-off | P0 |
 

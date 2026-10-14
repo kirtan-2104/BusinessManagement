@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BusinessManagement.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/v1/tenants")]
 public class TenantsController : ControllerBase

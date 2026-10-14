@@ -154,7 +154,10 @@ var app = builder.Build();
 // 1. Correlation ID
 app.UseMiddleware<CorrelationIdMiddleware>();
 
-// 2. Global Exception Handling
+// 2. Security Headers (HSTS, CSP, Frame Options, Sniffing prevention)
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
+// 3. Global Exception Handling
 app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 
 // 3. OpenAPI / Swagger Documentation
