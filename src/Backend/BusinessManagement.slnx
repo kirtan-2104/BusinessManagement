@@ -23,6 +23,7 @@
     <Project Path="Platform/BusinessManagement.Platform.Documents/BusinessManagement.Platform.Documents.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Identity/BusinessManagement.Platform.Identity.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Notifications/BusinessManagement.Platform.Notifications.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Subscriptions/BusinessManagement.Platform.Subscriptions.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Tenancy/BusinessManagement.Platform.Tenancy.csproj" />
   </Folder>
   <Folder Name="/Reporting/">

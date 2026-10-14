@@ -28,6 +28,8 @@ using BusinessManagement.Platform.Identity.Persistence;
 using BusinessManagement.Platform.Identity.Services;
 using BusinessManagement.Platform.Notifications;
 using BusinessManagement.Platform.Notifications.Persistence;
+using BusinessManagement.Platform.Subscriptions;
+using BusinessManagement.Platform.Subscriptions.Persistence;
 using BusinessManagement.Platform.Tenancy;
 using BusinessManagement.Platform.Tenancy.Persistence;
 using BusinessManagement.Reporting;
@@ -72,12 +74,15 @@ builder.Services.AddDbContext<TaxDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<CustomizationDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<SubscriptionDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
 builder.Services.AddTenancyPlatform();
 builder.Services.AddAuditPlatform(builder.Configuration);
 builder.Services.AddCustomizationPlatform();
+builder.Services.AddSubscriptionPlatform();
 builder.Services.AddDocumentsPlatform(builder.Configuration);
 builder.Services.AddNotificationsPlatform(builder.Configuration);
 builder.Services.AddMasterDataServices();

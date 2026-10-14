@@ -25,6 +25,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/admin/roles.component').then(m => m.RolesComponent)
   },
   {
+    path: 'admin/subscription',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/admin/tenant-billing.component').then(m => m.TenantBillingComponent)
+  },
+  {
+    path: 'admin/platform',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/admin/platform-admin.component').then(m => m.PlatformAdminComponent)
+  },
+  {
     path: 'customization',
     canActivate: [authGuard],
     loadComponent: () => import('./features/customization/customization.component').then(m => m.CustomizationComponent)

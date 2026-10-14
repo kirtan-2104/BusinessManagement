@@ -52,6 +52,16 @@ import { SidebarService } from '../core/services/sidebar.service';
             <span class="nav-icon">⚙️</span>
             <span class="nav-text">Customization & Workflows</span>
           </a>
+
+          <a routerLink="/admin/subscription" routerLinkActive="active" class="nav-item" id="nav-subscription" (click)="onNavClick()">
+            <span class="nav-icon">💳</span>
+            <span class="nav-text">Subscription & Billing</span>
+          </a>
+
+          <a routerLink="/admin/platform" routerLinkActive="active" class="nav-item" id="nav-platform-admin" (click)="onNavClick()">
+            <span class="nav-icon">🚀</span>
+            <span class="nav-text">Platform Admin</span>
+          </a>
         </div>
       }
 

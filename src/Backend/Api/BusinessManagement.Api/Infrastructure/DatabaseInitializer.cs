@@ -11,7 +11,11 @@ using BusinessManagement.Platform.Documents.Persistence;
 using BusinessManagement.Platform.Identity.Entities;
 using BusinessManagement.Platform.Identity.Persistence;
 using BusinessManagement.Platform.Notifications.Persistence;
+using BusinessManagement.Platform.Subscriptions.Entities;
+using BusinessManagement.Platform.Subscriptions.Enums;
+using BusinessManagement.Platform.Subscriptions.Persistence;
 using BusinessManagement.Platform.Tenancy.Persistence;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusinessManagement.Api.Infrastructure;
@@ -40,6 +44,7 @@ public static class DatabaseInitializer
             var docsDb = services.GetRequiredService<DocumentsDbContext>();
             var notifDb = services.GetRequiredService<NotificationsDbContext>();
             var customizationDb = services.GetRequiredService<CustomizationDbContext>();
+            var subDb = services.GetRequiredService<SubscriptionDbContext>();
 
             // Ensure relational schema exists
             await tenancyDb.Database.EnsureCreatedAsync();
@@ -55,6 +60,40 @@ public static class DatabaseInitializer
             await docsDb.Database.EnsureCreatedAsync();
             await notifDb.Database.EnsureCreatedAsync();
             await customizationDb.Database.EnsureCreatedAsync();
+            await subDb.Database.EnsureCreatedAsync();
+
+            // Seed standard subscription plans if empty
+            if (!await subDb.Plans.AnyAsync())
+            {
+                logger.LogInformation("Seeding default subscription plans catalog...");
+                var plans = new List<SubscriptionPlan>
+                {
+                    new(
+                        Guid.NewGuid(), "STARTER", "Starter Plan", PlanTier.Starter,
+                        "Essential suite for small traders and single-godown operations",
+                        999m, 9990m,
+                        maxUsers: 5, maxBranches: 2, maxWarehouses: 2, maxMonthlyTransactions: 1000, storageGb: 10,
+                        allowedModulesJson: JsonSerializer.Serialize(new[] { "Trading", "Finance", "Tax", "Reporting" })),
+
+                    new(
+                        Guid.NewGuid(), "PRO", "Professional Plan", PlanTier.Professional,
+                        "Full-featured platform with custom attributes and multi-branch distribution",
+                        2499m, 24990m,
+                        maxUsers: 25, maxBranches: 10, maxWarehouses: 10, maxMonthlyTransactions: 10000, storageGb: 50,
+                        allowedModulesJson: JsonSerializer.Serialize(new[] { "Trading", "Finance", "Tax", "Reporting", "Customization" })),
+
+                    new(
+                        Guid.NewGuid(), "ENTERPRISE", "Enterprise Suite", PlanTier.Enterprise,
+                        "Unlimited scaling, workflow approval rules, AI assistant, and priority support",
+                        5999m, 59990m,
+                        maxUsers: 100, maxBranches: 50, maxWarehouses: 50, maxMonthlyTransactions: 100000, storageGb: 250,
+                        allowedModulesJson: JsonSerializer.Serialize(new[] { "Trading", "Finance", "Tax", "Reporting", "Customization", "Manufacturing", "AI" }))
+                };
+
+                await subDb.Plans.AddRangeAsync(plans);
+                await subDb.SaveChangesAsync();
+                logger.LogInformation("Standard subscription plans seeded ({Count} plans).", plans.Count);
+            }
 
             // Seed standard permissions if empty
             if (!await identityDb.Permissions.AnyAsync())
