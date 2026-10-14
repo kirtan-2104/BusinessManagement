@@ -25,6 +25,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/admin/roles.component').then(m => m.RolesComponent)
   },
   {
+    path: 'customization',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/customization/customization.component').then(m => m.CustomizationComponent)
+  },
+  {
+    path: 'workflow/approvals',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/customization/customization.component').then(m => m.CustomizationComponent)
+  },
+  {
     path: 'products',
     canActivate: [authGuard, permissionGuard],
     data: { permission: 'PRODUCT_VIEW' },

@@ -47,6 +47,11 @@ import { SidebarService } from '../core/services/sidebar.service';
               <span class="nav-text">Roles & Permissions</span>
             </a>
           }
+
+          <a routerLink="/customization" routerLinkActive="active" class="nav-item" id="nav-customization" (click)="onNavClick()">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">Customization & Workflows</span>
+          </a>
         </div>
       }
 

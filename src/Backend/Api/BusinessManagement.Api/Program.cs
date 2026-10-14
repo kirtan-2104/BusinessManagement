@@ -19,6 +19,8 @@ using BusinessManagement.Modules.Sales;
 using BusinessManagement.Modules.Sales.Persistence;
 using BusinessManagement.Platform.Audit;
 using BusinessManagement.Platform.Audit.Persistence;
+using BusinessManagement.Platform.Customization;
+using BusinessManagement.Platform.Customization.Persistence;
 using BusinessManagement.Platform.Documents;
 using BusinessManagement.Platform.Documents.Persistence;
 using BusinessManagement.Platform.Identity;
@@ -68,11 +70,14 @@ builder.Services.AddDbContext<FinanceDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<TaxDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<CustomizationDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
 builder.Services.AddTenancyPlatform();
 builder.Services.AddAuditPlatform(builder.Configuration);
+builder.Services.AddCustomizationPlatform();
 builder.Services.AddDocumentsPlatform(builder.Configuration);
 builder.Services.AddNotificationsPlatform(builder.Configuration);
 builder.Services.AddMasterDataServices();

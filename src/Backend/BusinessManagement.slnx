@@ -19,6 +19,7 @@
   </Folder>
   <Folder Name="/Platform/">
     <Project Path="Platform/BusinessManagement.Platform.Audit/BusinessManagement.Platform.Audit.csproj" />
+    <Project Path="Platform/BusinessManagement.Platform.Customization/BusinessManagement.Platform.Customization.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Documents/BusinessManagement.Platform.Documents.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Identity/BusinessManagement.Platform.Identity.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Notifications/BusinessManagement.Platform.Notifications.csproj" />

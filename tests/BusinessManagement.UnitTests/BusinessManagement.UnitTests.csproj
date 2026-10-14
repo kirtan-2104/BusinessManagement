@@ -34,5 +34,6 @@
     <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Audit\BusinessManagement.Platform.Audit.csproj" />
     <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Documents\BusinessManagement.Platform.Documents.csproj" />
     <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Notifications\BusinessManagement.Platform.Notifications.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Platform\BusinessManagement.Platform.Customization\BusinessManagement.Platform.Customization.csproj" />
   </ItemGroup>
 </Project>

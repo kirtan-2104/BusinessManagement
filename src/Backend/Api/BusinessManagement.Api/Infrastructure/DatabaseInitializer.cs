@@ -6,6 +6,7 @@ using BusinessManagement.Modules.Payment.Persistence;
 using BusinessManagement.Modules.Purchase.Persistence;
 using BusinessManagement.Modules.Sales.Persistence;
 using BusinessManagement.Platform.Audit.Persistence;
+using BusinessManagement.Platform.Customization.Persistence;
 using BusinessManagement.Platform.Documents.Persistence;
 using BusinessManagement.Platform.Identity.Entities;
 using BusinessManagement.Platform.Identity.Persistence;
@@ -38,6 +39,7 @@ public static class DatabaseInitializer
             var taxDb = services.GetRequiredService<TaxDbContext>();
             var docsDb = services.GetRequiredService<DocumentsDbContext>();
             var notifDb = services.GetRequiredService<NotificationsDbContext>();
+            var customizationDb = services.GetRequiredService<CustomizationDbContext>();
 
             // Ensure relational schema exists
             await tenancyDb.Database.EnsureCreatedAsync();
@@ -52,6 +54,7 @@ public static class DatabaseInitializer
             await taxDb.Database.EnsureCreatedAsync();
             await docsDb.Database.EnsureCreatedAsync();
             await notifDb.Database.EnsureCreatedAsync();
+            await customizationDb.Database.EnsureCreatedAsync();
 
             // Seed standard permissions if empty
             if (!await identityDb.Permissions.AnyAsync())
