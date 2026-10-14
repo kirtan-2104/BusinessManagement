@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BusinessManagement.Mobile.ViewModels"
+             xmlns:models="clr-namespace:BusinessManagement.Mobile.Models"
+             x:Class="BusinessManagement.Mobile.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             BackgroundColor="#111827"
+             Title="Command Center">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            <!-- Header User Card -->
+            <Border BackgroundColor="#1F2937" Stroke="#374151" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12" Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="Welcome back," TextColor="#9CA3AF" FontSize="12" />
+                        <Label Text="{Binding UserName}" TextColor="#F9FAFB" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="{Binding TenantId, StringFormat='Org: {0} • Live'}" TextColor="#6366F1" FontSize="12" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Sign Out" Command="{Binding LogoutCommand}"
+                            BackgroundColor="#374151" TextColor="#D1D5DB" FontSize="12"
+                            HeightRequest="36" Padding="12,0" CornerRadius="6" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- KPI Metric Grid (2x2) -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <!-- Revenue -->
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="30d Sales Revenue" TextColor="#94A3B8" FontSize="11" />
+                        <Label Text="{Binding TotalRevenue, StringFormat='₹{0:N0}'}" TextColor="#10B981" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="{Binding ProfitMargin, StringFormat='Margin: {0:F1}%'}" TextColor="#6EE7B7" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Receivables -->
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Debtor Receivables" TextColor="#94A3B8" FontSize="11" />
+                        <Label Text="{Binding TotalReceivables, StringFormat='₹{0:N0}'}" TextColor="#38BDF8" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="Uncollected Due" TextColor="#7DD3FC" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Payables -->
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Vendor Payables" TextColor="#94A3B8" FontSize="11" />
+                        <Label Text="{Binding TotalPayables, StringFormat='₹{0:N0}'}" TextColor="#F59E0B" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="Outstanding Bills" TextColor="#FCD34D" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Operating Expenses -->
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#1E293B" Stroke="#334155" StrokeShape="RoundRectangle 10" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Total Expenses" TextColor="#94A3B8" FontSize="11" />
+                        <Label Text="{Binding TotalExpenses, StringFormat='₹{0:N0}'}" TextColor="#F43F5E" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="Operational Vouchers" TextColor="#FDA4AF" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Quick Action Hub -->
+            <Label Text="Field Operations" TextColor="#F3F4F6" FontSize="16" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <!-- Quick Sale -->
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#1F2937" Stroke="#4F46E5" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToQuickSaleCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Label Text="🛒" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Quick Sale" TextColor="#EEF2FF" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Create Order" TextColor="#9CA3AF" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Stock Lookup -->
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#1F2937" Stroke="#0284C7" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToStockLookupCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Label Text="📦" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Stock Lookup" TextColor="#F0F9FF" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Inventory Search" TextColor="#9CA3AF" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Customer Receipt -->
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#1F2937" Stroke="#059669" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToCustomerReceiptCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Label Text="💰" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Collect Receipt" TextColor="#ECFDF5" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Record Payment" TextColor="#9CA3AF" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Expense Voucher -->
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#1F2937" Stroke="#D97706" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToExpenseEntryCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                        <Label Text="🧾" FontSize="26" HorizontalOptions="Center" />
+                        <Label Text="Record Expense" TextColor="#FFFBEB" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Expense Voucher" TextColor="#9CA3AF" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Low Stock Alerts Section -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                <Label Grid.Column="0" Text="Stock Attention Needed" TextColor="#F3F4F6" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding LowStockCount, StringFormat='{0} items'}" TextColor="#EF4444" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding LowStockAlerts}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:MobileLowStockAlert">
+                        <Border BackgroundColor="#1F2937" Stroke="#451A1A" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding ProductName}" TextColor="#F9FAFB" FontSize="13" FontAttributes="Bold" />
+                                    <Label Text="{Binding ProductCode, StringFormat='Code: {0}'}" TextColor="#9CA3AF" FontSize="11" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="2">
+                                    <Label Text="{Binding QuantityOnHand, StringFormat='On-hand: {0}'}" TextColor="#F87171" FontSize="12" FontAttributes="Bold" />
+                                    <Label Text="{Binding ReorderLevel, StringFormat='Min: {0}'}" TextColor="#9CA3AF" FontSize="11" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Refresh Button -->
+            <Button Text="Refresh Metrics" Command="{Binding LoadDashboardCommand}"
+                    BackgroundColor="#1F2937" TextColor="#A5B4FC" BorderColor="#4F46E5" BorderWidth="1"
+                    HeightRequest="42" CornerRadius="8" Margin="0,8,0,16" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

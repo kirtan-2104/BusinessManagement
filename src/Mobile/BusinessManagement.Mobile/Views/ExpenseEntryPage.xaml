@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BusinessManagement.Mobile.ViewModels"
+             x:Class="BusinessManagement.Mobile.Views.ExpenseEntryPage"
+             x:DataType="vm:ExpenseEntryViewModel"
+             BackgroundColor="#111827"
+             Title="Record Expense">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <!-- Branch & Category Card -->
+            <Border BackgroundColor="#1F2937" Stroke="#374151" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10" Padding="14">
+                <VerticalStackLayout Spacing="14">
+                    <!-- Branch -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Branch / Cost Center *" TextColor="#D1D5DB" FontSize="13" FontAttributes="Bold" />
+                        <Border BackgroundColor="#111827" Stroke="#4B5563" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Picker ItemsSource="{Binding Branches}"
+                                    SelectedItem="{Binding SelectedBranch}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    TextColor="#F9FAFB"
+                                    Title="Select Branch" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Category -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Expense Category *" TextColor="#D1D5DB" FontSize="13" FontAttributes="Bold" />
+                        <Border BackgroundColor="#111827" Stroke="#4B5563" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Picker ItemsSource="{Binding Categories}"
+                                    SelectedItem="{Binding SelectedCategory}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    TextColor="#F9FAFB"
+                                    Title="Select Category" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Expense Details Card -->
+            <Border BackgroundColor="#1F2937" Stroke="#374151" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10" Padding="14">
+                <VerticalStackLayout Spacing="14">
+                    <!-- Amount -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Amount (₹) *" TextColor="#D1D5DB" FontSize="13" FontAttributes="Bold" />
+                        <Border BackgroundColor="#111827" Stroke="#D97706" StrokeThickness="1.5" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Entry Text="{Binding Amount}" Keyboard="Numeric"
+                                   TextColor="#F59E0B" FontSize="18" FontAttributes="Bold"
+                                   Placeholder="0.00" PlaceholderColor="#4B5563" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Payment Mode -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Disbursement Mode *" TextColor="#D1D5DB" FontSize="13" FontAttributes="Bold" />
+                        <Border BackgroundColor="#111827" Stroke="#4B5563" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Picker ItemsSource="{Binding PaymentMethodNames}"
+                                    SelectedIndex="{Binding SelectedPaymentMethodIndex}"
+                                    TextColor="#F9FAFB" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Description -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Description / Reason *" TextColor="#D1D5DB" FontSize="13" FontAttributes="Bold" />
+                        <Border BackgroundColor="#111827" Stroke="#4B5563" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Entry Text="{Binding Description}" Placeholder="e.g. Fuel, office stationery, packaging tape"
+                                   TextColor="#F9FAFB" PlaceholderColor="#6B7280" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Payee / Vendor -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Payee / Recipient" TextColor="#9CA3AF" FontSize="12" />
+                        <Border BackgroundColor="#111827" Stroke="#374151" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Entry Text="{Binding Payee}" Placeholder="Vendor or staff name"
+                                   TextColor="#F9FAFB" PlaceholderColor="#6B7280" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Reference Number -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Reference / Invoice No." TextColor="#9CA3AF" FontSize="12" />
+                        <Border BackgroundColor="#111827" Stroke="#374151" StrokeShape="RoundRectangle 6" Padding="10,0">
+                            <Entry Text="{Binding ReferenceNumber}" Placeholder="Bill or transaction ID"
+                                   TextColor="#F9FAFB" PlaceholderColor="#6B7280" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Submit Button -->
+            <Button Text="Log Expense Voucher"
+                    Command="{Binding SubmitExpenseCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    BackgroundColor="#D97706"
+                    TextColor="#FFFFFF"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    CornerRadius="8"
+                    Margin="0,8,0,16" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Color="#F59E0B" HeightRequest="32" WidthRequest="32"
+                               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

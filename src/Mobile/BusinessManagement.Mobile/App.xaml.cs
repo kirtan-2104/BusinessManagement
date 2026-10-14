@@ -1,16 +1,21 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using BusinessManagement.Mobile.Services;
+using BusinessManagement.Mobile.Views;
 
 namespace BusinessManagement.Mobile;
 
 public partial class App : Application
 {
-	public App()
-	{
-		InitializeComponent();
-	}
+    private readonly IServiceProvider _serviceProvider;
 
-	protected override Window CreateWindow(IActivationState? activationState)
-	{
-		return new Window(new AppShell());
-	}
+    public App(IServiceProvider serviceProvider)
+    {
+        InitializeComponent();
+        _serviceProvider = serviceProvider;
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var loginPage = _serviceProvider.GetRequiredService<LoginPage>();
+        return new Window(loginPage);
+    }
 }
