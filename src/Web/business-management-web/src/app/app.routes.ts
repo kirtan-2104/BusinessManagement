@@ -72,6 +72,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/procurement/bills.component').then(m => m.PurchaseBillsComponent)
   },
   {
+    path: 'procurement/bills/new',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PURCHASE_CREATE' },
+    loadComponent: () => import('./features/procurement/create-purchase-bill.component').then(m => m.CreatePurchaseBillComponent)
+  },
+  {
     path: 'procurement/payments',
     canActivate: [authGuard, permissionGuard],
     data: { permission: 'PAYMENT_VIEW' },
@@ -174,10 +180,28 @@ export const routes: Routes = [
     loadComponent: () => import('./features/sales/invoices.component').then(m => m.InvoicesComponent)
   },
   {
+    path: 'sales/invoices/new',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'SALES_CREATE' },
+    loadComponent: () => import('./features/sales/create-sales-invoice.component').then(m => m.CreateSalesInvoiceComponent)
+  },
+  {
     path: 'sales/receipts',
     canActivate: [authGuard, permissionGuard],
     data: { permission: 'PAYMENT_VIEW' },
     loadComponent: () => import('./features/sales/receipts.component').then(m => m.ReceiptsComponent)
+  },
+  {
+    path: 'sales/receipts/new',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYMENT_CREATE' },
+    loadComponent: () => import('./features/sales/create-customer-receipt.component').then(m => m.CreateCustomerReceiptComponent)
+  },
+  {
+    path: 'payments/receipts/new',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'PAYMENT_CREATE' },
+    loadComponent: () => import('./features/sales/create-customer-receipt.component').then(m => m.CreateCustomerReceiptComponent)
   },
   {
     path: 'sales/returns',

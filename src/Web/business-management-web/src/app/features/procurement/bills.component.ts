@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ProcurementService } from '../../core/services/procurement.service';
 import { MasterDataService } from '../../core/services/master-data.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -20,7 +21,7 @@ interface BillItemForm {
 @Component({
   selector: 'app-purchase-bills',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
       <div class="page-header">
@@ -29,9 +30,9 @@ interface BillItemForm {
           <p class="page-subtitle">Process incoming supplier tax invoices, verify GST split (CGST/SGST/IGST), and manage payables</p>
         </div>
         <div class="header-actions">
-          <button *ngIf="canCreate()" class="btn btn-primary" (click)="openCreateModal()" id="btn-create-bill">
+          <a *ngIf="canCreate()" routerLink="/procurement/bills/new" class="btn btn-primary" id="btn-create-bill">
             <span>+ Enter Supplier Bill</span>
-          </button>
+          </a>
         </div>
       </div>
 

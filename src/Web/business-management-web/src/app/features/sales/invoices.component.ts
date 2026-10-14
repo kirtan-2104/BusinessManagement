@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { SalesService } from '../../core/services/sales.service';
 import { MasterDataService } from '../../core/services/master-data.service';
 import {
@@ -30,7 +31,7 @@ interface InvoiceItemForm {
 @Component({
   selector: 'app-sales-invoices',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
       <div class="page-header">
@@ -39,9 +40,9 @@ interface InvoiceItemForm {
           <p class="page-subtitle">Commercial invoicing, GST split (CGST+SGST / IGST), and ledger receivables</p>
         </div>
         <div class="header-actions">
-          <button class="btn btn-primary" (click)="openCreateModal()" id="btn-create-inv">
+          <a routerLink="/sales/invoices/new" class="btn btn-primary" id="btn-create-inv">
             <span>+ Create Sales Invoice</span>
-          </button>
+          </a>
         </div>
       </div>
 

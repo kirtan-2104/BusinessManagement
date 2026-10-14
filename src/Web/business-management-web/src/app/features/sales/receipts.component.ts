@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { SalesService } from '../../core/services/sales.service';
 import { MasterDataService } from '../../core/services/master-data.service';
 import {
@@ -24,7 +25,7 @@ interface AllocationForm {
 @Component({
   selector: 'app-customer-receipts',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="page-container">
       <div class="page-header">
@@ -33,9 +34,9 @@ interface AllocationForm {
           <p class="page-subtitle">Cash/Bank collections, invoice settlement allocations, and advance tracking</p>
         </div>
         <div class="header-actions">
-          <button class="btn btn-primary" (click)="openCreateModal()" id="btn-create-cr">
+          <a routerLink="/sales/receipts/new" class="btn btn-primary" id="btn-create-cr">
             <span>+ Record Customer Receipt</span>
-          </button>
+          </a>
         </div>
       </div>
 

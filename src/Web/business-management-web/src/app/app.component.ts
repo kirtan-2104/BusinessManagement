@@ -5,11 +5,14 @@ import { AuthService } from './core/services/auth.service';
 import { NavbarComponent } from './layout/navbar.component';
 import { SidebarComponent } from './layout/sidebar.component';
 
+import { ToastContainerComponent } from './layout/toast-container.component';
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, NavbarComponent, SidebarComponent],
+  imports: [CommonModule, RouterOutlet, NavbarComponent, SidebarComponent, ToastContainerComponent],
   template: `
+    <app-toast-container></app-toast-container>
     @if (authService.isAuthenticated()) {
       <div class="app-layout">
         <app-navbar></app-navbar>
