@@ -1,0 +1,63 @@
+# ==============================================================================
+# Build Stage
+# ==============================================================================
+FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
+WORKDIR /src
+
+# Copy project files for layer caching
+COPY src/Backend/Core/BusinessManagement.SharedKernel/*.csproj Core/BusinessManagement.SharedKernel/
+COPY src/Backend/Platform/BusinessManagement.Platform.Tenancy/*.csproj Platform/BusinessManagement.Platform.Tenancy/
+COPY src/Backend/Platform/BusinessManagement.Platform.Identity/*.csproj Platform/BusinessManagement.Platform.Identity/
+COPY src/Backend/Platform/BusinessManagement.Platform.Audit/*.csproj Platform/BusinessManagement.Platform.Audit/
+COPY src/Backend/Platform/BusinessManagement.Platform.Documents/*.csproj Platform/BusinessManagement.Platform.Documents/
+COPY src/Backend/Platform/BusinessManagement.Platform.Notifications/*.csproj Platform/BusinessManagement.Platform.Notifications/
+COPY src/Backend/Finance/BusinessManagement.Finance.Core/*.csproj Finance/BusinessManagement.Finance.Core/
+COPY src/Backend/Finance/BusinessManagement.Finance.Tax/*.csproj Finance/BusinessManagement.Finance.Tax/
+COPY src/Backend/Modules/Trading/BusinessManagement.Modules.MasterData/*.csproj Modules/Trading/BusinessManagement.Modules.MasterData/
+COPY src/Backend/Modules/Trading/BusinessManagement.Modules.Inventory/*.csproj Modules/Trading/BusinessManagement.Modules.Inventory/
+COPY src/Backend/Modules/Trading/BusinessManagement.Modules.Purchase/*.csproj Modules/Trading/BusinessManagement.Modules.Purchase/
+COPY src/Backend/Modules/Trading/BusinessManagement.Modules.Sales/*.csproj Modules/Trading/BusinessManagement.Modules.Sales/
+COPY src/Backend/Modules/Trading/BusinessManagement.Modules.Payment/*.csproj Modules/Trading/BusinessManagement.Modules.Payment/
+COPY src/Backend/Reporting/BusinessManagement.Reporting/*.csproj Reporting/BusinessManagement.Reporting/
+COPY src/Backend/Api/BusinessManagement.Api/*.csproj Api/BusinessManagement.Api/
+
+# Restore dependencies
+RUN dotnet restore Api/BusinessManagement.Api/BusinessManagement.Api.csproj
+
+# Copy all source code
+COPY src/Backend/ Core/
+COPY src/Backend/Platform/ Platform/
+COPY src/Backend/Finance/ Finance/
+COPY src/Backend/Modules/ Modules/
+COPY src/Backend/Reporting/ Reporting/
+COPY src/Backend/Api/ Api/
+
+# Build and Publish
+WORKDIR /src/Api/BusinessManagement.Api
+RUN dotnet publish BusinessManagement.Api.csproj \
+    -c Release \
+    -o /app/publish \
+    --no-restore \
+    /p:UseAppHost=false
+
+# ==============================================================================
+# Runtime Stage
+# ==============================================================================
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS final
+WORKDIR /app
+
+# Copy published artifacts from build stage
+COPY --from=build /app/publish .
+
+# Environment Defaults
+ENV ASPNETCORE_HTTP_PORTS=8080 \
+    ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+
+# Expose HTTP port
+EXPOSE 8080
+
+# Run as non-root user (provided by chiseled image)
+USER $APP_UID
+
+ENTRYPOINT ["dotnet", "BusinessManagement.Api.dll"]

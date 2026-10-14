@@ -1,0 +1,60 @@
+name: CD Staging Deployment
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+      - 'phase-*-complete'
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: 'Target Deployment Environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging Environment
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Set up .env for Staging
+      run: |
+        cp .env.example .env
+        sed -i 's/ASPNETCORE_ENVIRONMENT=Staging/ASPNETCORE_ENVIRONMENT=Staging/' .env
+        sed -i 's/ReplaceWithStrongPassword!2026/${{ secrets.STAGING_DB_PASSWORD || 'Str0ng_P@ssw0rd!2026' }}/' .env
+        sed -i 's/ChangeThisToAStrongRandomSecretKeyOfAtLeast32Chars!/${{ secrets.STAGING_JWT_SECRET || 'StagingSuperSecretKeyForBusinessManagement2026!' }}/' .env
+
+    - name: Build Docker Stack
+      run: docker compose build
+
+    - name: Boot Stack & Run Staging Health Checks
+      run: |
+        docker compose up -d mssql
+        echo "Waiting for SQL Server to become healthy..."
+        timeout 60s bash -c 'until docker compose ps mssql | grep -q "healthy"; do sleep 3; done'
+        
+        docker compose up -d api web
+        echo "Waiting for API to start..."
+        timeout 60s bash -c 'until docker compose exec -T api curl -s -f http://localhost:8080/health; do sleep 3; done'
+        
+        echo "Validating API liveness endpoint..."
+        curl -s -f http://localhost:5000/health || exit 1
+        
+        echo "Validating Web frontend..."
+        curl -s -f http://localhost:80/nginx-health || exit 1
+        
+        echo "Staging stack healthy and verified!"
+
+    - name: Tear Down Temporary Staging Test Containers
+      if: always()
+      run: docker compose down -v

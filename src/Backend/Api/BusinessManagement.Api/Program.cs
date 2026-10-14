@@ -215,6 +215,12 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions
 // 5. Route Controllers
 app.MapControllers();
 
+// 6. Automatic Database Migration & Seeding (if enabled in Staging/Production)
+if (app.Configuration.GetValue<bool>("Database:AutoMigrate", false))
+{
+    await DatabaseInitializer.InitializeDatabaseAsync(app.Services, app.Logger);
+}
+
 app.Run();
 
 // Required for WebApplicationFactory in integration/API tests
