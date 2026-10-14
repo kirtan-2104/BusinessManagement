@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { ProcurementService } from '../../core/services/procurement.service';
 import { MasterDataService } from '../../core/services/master-data.service';
 import { AuthService } from '../../core/services/auth.service';
+import { DocumentsService } from '../../core/services/documents.service';
 import { PurchaseBill, PurchaseBillStatus, CreatePurchaseBillRequest, CreatePurchaseBillItemRequest, GoodsReceipt } from '../../core/models/procurement.models';
 import { Party, Product, Branch } from '../../core/models/master-data.models';
 
@@ -133,6 +134,10 @@ interface BillItemForm {
                   <!-- Post Bill Action -->
                   <button *ngIf="bill.status === 1 && canPost()" class="btn-icon success" (click)="postBill(bill)" title="Post Bill & Lock">
                     🔒
+                  </button>
+                  <!-- Download PDF Action -->
+                  <button class="btn-icon" (click)="downloadPdf(bill)" title="Download Purchase Bill PDF">
+                    📄
                   </button>
                   <!-- View Details Action -->
                   <button class="btn-icon" (click)="selectedBill = bill" title="View Details">
@@ -331,6 +336,7 @@ interface BillItemForm {
           </div>
 
           <div class="modal-footer">
+            <button type="button" class="btn btn-primary" (click)="downloadPdf(selectedBill!)">📄 Download Bill PDF</button>
             <button type="button" class="btn btn-secondary" (click)="selectedBill = null">Close</button>
           </div>
         </div>
@@ -392,6 +398,7 @@ export class PurchaseBillsComponent implements OnInit {
   private readonly procurementService = inject(ProcurementService);
   private readonly masterDataService = inject(MasterDataService);
   private readonly authService = inject(AuthService);
+  private readonly documentsService = inject(DocumentsService);
 
   readonly bills = signal<PurchaseBill[]>([]);
   readonly suppliers = signal<Party[]>([]);
@@ -656,6 +663,17 @@ export class PurchaseBillsComponent implements OnInit {
   isOverdue(dueDateStr: string, balanceDue: number): boolean {
     if (balanceDue <= 0) return false;
     return new Date(dueDateStr) < new Date();
+  }
+
+  downloadPdf(bill: PurchaseBill): void {
+    this.documentsService.downloadBillPdf(bill.id, bill.billNumber).subscribe({
+      next: blob => {
+        this.documentsService.triggerDownload(blob, `Bill_${bill.billNumber}.pdf`);
+      },
+      error: () => {
+        this.errorMessage.set('Failed to download bill PDF.');
+      }
+    });
   }
 
   getStatusClass(status: number): string {

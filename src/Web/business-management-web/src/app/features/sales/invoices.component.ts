@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SalesService } from '../../core/services/sales.service';
 import { MasterDataService } from '../../core/services/master-data.service';
+import { DocumentsService } from '../../core/services/documents.service';
 import {
   SalesInvoice,
   SalesInvoiceStatus,
@@ -127,6 +128,7 @@ interface InvoiceItemForm {
               <td>
                 <div class="action-buttons">
                   <button class="btn-icon" (click)="viewDetails(inv)" title="View Details">👁️</button>
+                  <button class="btn-icon" (click)="downloadPdf(inv)" title="Download Tax Invoice PDF">📄</button>
                   <button *ngIf="inv.status === 1" class="btn btn-sm btn-success" (click)="postInvoice(inv)" title="Post (Immutable)">
                     Post
                   </button>
@@ -333,6 +335,7 @@ interface InvoiceItemForm {
           </div>
 
           <div class="modal-footer">
+            <button class="btn btn-primary" (click)="downloadPdf(selectedInvoice!)">📄 Download Tax Invoice PDF</button>
             <button class="btn btn-secondary" (click)="selectedInvoice = null">Close</button>
           </div>
         </div>
@@ -343,6 +346,7 @@ interface InvoiceItemForm {
 export class InvoicesComponent implements OnInit {
   private readonly salesService = inject(SalesService);
   private readonly masterDataService = inject(MasterDataService);
+  private readonly documentsService = inject(DocumentsService);
 
   readonly invoices = signal<SalesInvoice[]>([]);
   readonly customers = signal<Party[]>([]);
@@ -587,6 +591,17 @@ export class InvoicesComponent implements OnInit {
 
   viewDetails(inv: SalesInvoice): void {
     this.selectedInvoice = inv;
+  }
+
+  downloadPdf(inv: SalesInvoice): void {
+    this.documentsService.downloadInvoicePdf(inv.id, inv.invoiceNumber).subscribe({
+      next: blob => {
+        this.documentsService.triggerDownload(blob, `Invoice_${inv.invoiceNumber}.pdf`);
+      },
+      error: () => {
+        this.errorMessage.set('Failed to download invoice PDF.');
+      }
+    });
   }
 
   getStatusClass(status: number): string {
