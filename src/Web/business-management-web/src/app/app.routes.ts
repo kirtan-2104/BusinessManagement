@@ -210,6 +210,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/tax/tax-simulator.component').then(m => m.TaxSimulatorComponent)
   },
   {
+    path: 'reports',
+    canActivate: [authGuard, permissionGuard],
+    data: { permission: 'REPORT_VIEW' },
+    loadComponent: () => import('./features/reports/reports-portal.component').then(m => m.ReportsPortalComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

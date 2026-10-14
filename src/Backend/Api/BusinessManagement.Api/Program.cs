@@ -23,6 +23,7 @@ using BusinessManagement.Platform.Identity.Persistence;
 using BusinessManagement.Platform.Identity.Services;
 using BusinessManagement.Platform.Tenancy;
 using BusinessManagement.Platform.Tenancy.Persistence;
+using BusinessManagement.Reporting;
 using BusinessManagement.SharedKernel.Application;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -73,6 +74,7 @@ builder.Services.AddPurchaseServices();
 builder.Services.AddSalesServices();
 builder.Services.AddPaymentServices();
 builder.Services.AddFinanceCore();
+builder.Services.AddReportingServices();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

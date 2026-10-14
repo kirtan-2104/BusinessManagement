@@ -234,11 +234,25 @@ import { AuthService } from '../core/services/auth.service';
       }
 
       <div class="sidebar-section">
+        <span class="section-label">Analytics & Intelligence</span>
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-item" id="nav-analytics-dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Executive Dashboard</span>
+        </a>
+        @if (canViewReports()) {
+          <a routerLink="/reports" routerLinkActive="active" class="nav-item" id="nav-reports-portal">
+            <span class="nav-icon">📑</span>
+            <span class="nav-text">Reports Portal</span>
+          </a>
+        }
+      </div>
+
+      <div class="sidebar-section">
         <span class="section-label">Upcoming Modules</span>
         <div class="nav-item disabled">
-          <span class="nav-icon">📊</span>
-          <span class="nav-text">Reports & Dashboard</span>
-          <span class="tag-upcoming">Phase 11</span>
+          <span class="nav-icon">🏭</span>
+          <span class="nav-text">Manufacturing Engine</span>
+          <span class="tag-upcoming">Phase 12</span>
         </div>
       </div>
     </aside>
@@ -343,4 +357,5 @@ export class SidebarComponent {
   readonly canViewPeriods = computed(() => this.authService.hasPermission('PERIOD_VIEW'));
   readonly canViewLedger = computed(() => this.authService.hasPermission('LEDGER_VIEW'));
   readonly canViewTax = computed(() => this.authService.hasPermission('TAX_VIEW') || this.authService.hasPermission('ACCOUNT_VIEW'));
+  readonly canViewReports = computed(() => this.authService.hasPermission('REPORT_VIEW') || this.authService.hasPermission('ACCOUNT_VIEW'));
 }

@@ -1,13 +1,21 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
-  </ItemGroup>
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Core\BusinessManagement.Finance.Core.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Tax\BusinessManagement.Finance.Tax.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Inventory\BusinessManagement.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Sales\BusinessManagement.Modules.Sales.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Payment\BusinessManagement.Modules.Payment.csproj" />
+  </ItemGroup>
 
 </Project>

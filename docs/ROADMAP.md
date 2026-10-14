@@ -53,7 +53,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | **Phase 8** | Payments, Receivables, Payables, Expenses | Receipts, payments, allocation, partial payment, reversal, expense management | P1 — DONE |
 | **Phase 9** | Finance Foundation | Chart of accounts, journal, balanced entries, reversal, period control | P1 — DONE |
 | **Phase 10** | Tax Architecture | Multi-country tax engine, GST (CGST/SGST/IGST), VAT framework, HSN/SAC, effective-dated rules | P1 — DONE |
-| **Phase 11** | Reports and Dashboard | Stock, sales, purchase, receivables, payables, expenses, owner dashboard | P1 |
+| **Phase 11** | Reports and Dashboard | Stock, sales, purchase, receivables, payables, expenses, owner dashboard | P1 — DONE |
 | **Phase 12** | Angular Production UI | Feature modules, routing, guards, forms, validation, responsive, permission-aware | P1 |
 | **Phase 13** | .NET MAUI Mobile App | Login, dashboard, stock lookup, quick sale, receipt, expense, all business types aware | P1 |
 
