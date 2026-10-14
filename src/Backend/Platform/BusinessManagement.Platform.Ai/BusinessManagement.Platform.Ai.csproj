@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\BusinessManagement.SharedKernel\BusinessManagement.SharedKernel.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Platform.Tenancy\BusinessManagement.Platform.Tenancy.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Platform.Audit\BusinessManagement.Platform.Audit.csproj" />
+    <ProjectReference Include="..\BusinessManagement.Platform.Customization\BusinessManagement.Platform.Customization.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.MasterData\BusinessManagement.Modules.MasterData.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Inventory\BusinessManagement.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Sales\BusinessManagement.Modules.Sales.csproj" />
+    <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Purchase\BusinessManagement.Modules.Purchase.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Core\BusinessManagement.Finance.Core.csproj" />
+    <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Tax\BusinessManagement.Finance.Tax.csproj" />
+    <ProjectReference Include="..\..\Reporting\BusinessManagement.Reporting\BusinessManagement.Reporting.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

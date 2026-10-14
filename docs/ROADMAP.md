@@ -72,7 +72,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 |---|---|---|---|
 | **Phase 14** | Customization and Workflow Engine | Custom fields, labels, templates, constrained workflow/approval engine | P2 — DONE |
 | **Phase 15** | SaaS Subscription and Platform Admin | Plans, feature entitlements, tenant lifecycle, billing abstraction, platform portal | P2 — DONE |
-| **Phase 17** | AI Business Assistant | Read-only AI assistant, authorized tools, tenant-isolated, audited | P2 |
+| **Phase 17** | AI Business Assistant | Read-only AI assistant, authorized tools, tenant-isolated, audited | P2 — DONE |
 
 ---
 

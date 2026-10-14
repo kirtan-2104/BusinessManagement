@@ -291,6 +291,10 @@ import { SidebarService } from '../core/services/sidebar.service';
             <span class="nav-text">Reports Portal</span>
           </a>
         }
+        <a routerLink="/ai-assistant" routerLinkActive="active" class="nav-item" id="nav-ai-assistant" (click)="onNavClick()">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-text">AI Business Assistant</span>
+        </a>
       </div>
 
       <div class="sidebar-section">

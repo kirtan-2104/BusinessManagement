@@ -260,6 +260,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/reports/reports-portal.component').then(m => m.ReportsPortalComponent)
   },
   {
+    path: 'ai-assistant',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/ai-assistant/ai-assistant.component').then(m => m.AiAssistantComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

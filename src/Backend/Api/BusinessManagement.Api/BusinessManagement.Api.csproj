@@ -23,6 +23,7 @@
     <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Audit\BusinessManagement.Platform.Audit.csproj" />
     <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Customization\BusinessManagement.Platform.Customization.csproj" />
     <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Subscriptions\BusinessManagement.Platform.Subscriptions.csproj" />
+    <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Ai\BusinessManagement.Platform.Ai.csproj" />
     <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Documents\BusinessManagement.Platform.Documents.csproj" />
     <ProjectReference Include="..\..\Platform\BusinessManagement.Platform.Notifications\BusinessManagement.Platform.Notifications.csproj" />
     <ProjectReference Include="..\..\Finance\BusinessManagement.Finance.Core\BusinessManagement.Finance.Core.csproj" />
