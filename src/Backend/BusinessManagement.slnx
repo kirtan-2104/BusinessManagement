@@ -17,6 +17,9 @@
     <Project Path="Modules/Trading/BusinessManagement.Modules.Purchase/BusinessManagement.Modules.Purchase.csproj" />
     <Project Path="Modules/Trading/BusinessManagement.Modules.Sales/BusinessManagement.Modules.Sales.csproj" />
   </Folder>
+  <Folder Name="/Modules/Retail/">
+    <Project Path="Modules/Retail/BusinessManagement.Modules.Retail/BusinessManagement.Modules.Retail.csproj" />
+  </Folder>
   <Folder Name="/Platform/">
     <Project Path="Platform/BusinessManagement.Platform.Ai/BusinessManagement.Platform.Ai.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Audit/BusinessManagement.Platform.Audit.csproj" />

@@ -17,6 +17,8 @@ using BusinessManagement.Modules.Purchase;
 using BusinessManagement.Modules.Purchase.Persistence;
 using BusinessManagement.Modules.Sales;
 using BusinessManagement.Modules.Sales.Persistence;
+using BusinessManagement.Modules.Retail;
+using BusinessManagement.Modules.Retail.Persistence;
 using BusinessManagement.Platform.Audit;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Customization;
@@ -77,6 +79,8 @@ builder.Services.AddDbContext<CustomizationDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<SubscriptionDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<RetailDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
@@ -95,6 +99,7 @@ builder.Services.AddSalesServices();
 builder.Services.AddPaymentServices();
 builder.Services.AddFinanceCore();
 builder.Services.AddReportingServices();
+builder.Services.AddRetailServices();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

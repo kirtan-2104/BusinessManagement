@@ -197,6 +197,14 @@ import { SidebarService } from '../core/services/sidebar.service';
         </div>
       }
 
+      <div class="sidebar-section">
+        <span class="section-label">Retail & POS</span>
+        <a routerLink="/pos" routerLinkActive="active" class="nav-item" id="nav-pos-terminal" (click)="onNavClick()">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-text">POS Express Counter</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

@@ -265,6 +265,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/ai-assistant/ai-assistant.component').then(m => m.AiAssistantComponent)
   },
   {
+    path: 'pos',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/pos/pos-terminal.component').then(m => m.PosTerminalComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

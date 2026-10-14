@@ -81,10 +81,10 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 ### Wave 2 — Retail / POS and Manufacturing
 *Start: After MVP (Trading) is stable in production*
 
-| Module Set | Key Deliverables |
-|---|---|
-| **Retail / POS** | POS counter, barcode, quick checkout, shift management, loyalty, promotions |
-| **Manufacturing** | BOM/Recipe, Production Orders, WIP, Material Requisition, Finished Goods Receipt, Cost Sheet |
+| Module Set | Key Deliverables | Status |
+|---|---|---|
+| **Retail / POS** | POS counter, barcode, quick checkout, shift management, loyalty, promotions | **DONE** |
+| **Manufacturing** | BOM/Recipe, Production Orders, WIP, Material Requisition, Finished Goods Receipt, Cost Sheet | In Progress |
 
 ### Wave 3 — Services and Restaurant/F&B
 *Start: 3–6 months post-MVP*
