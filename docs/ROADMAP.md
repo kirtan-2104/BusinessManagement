@@ -100,17 +100,17 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | Module Set | Key Deliverables | Status |
 |---|---|---|
 | **Real Estate** | Property master, leases, rent schedules, maintenance, utility billing | **DONE** |
-| **Logistics / Transport** | Fleet, driver, trip management, freight billing, fuel/maintenance, POD | Planned |
+| **Logistics / Transport** | Fleet, driver, trip management, freight billing, fuel/maintenance, POD | **DONE** |
 
 ### Wave 5 — Agriculture, Import/Export, Payroll, Assets
 *Start: 12+ months post-MVP*
 
-| Module Set | Key Deliverables |
-|---|---|
-| **Agriculture / Commodity** | Season management, commodity pricing, lot tracking, cold storage |
-| **Import / Export** | LC management, customs/duty, shipping, forex, port tracking |
-| **Payroll** | Employee master, salary structure, attendance, statutory compliance (PF/ESI/TDS) |
-| **Asset Management** | Asset register, depreciation, disposal, maintenance scheduling |
+| Module Set | Key Deliverables | Status |
+|---|---|---|
+| **Agriculture / Commodity** | Season management, commodity pricing, lot tracking, cold storage | Planned |
+| **Import / Export** | LC management, customs/duty, shipping, forex, port tracking | Planned |
+| **Payroll** | Employee master, salary structure, attendance, statutory compliance (PF/ESI/TDS) | Planned |
+| **Asset Management** | Asset register, depreciation, disposal, maintenance scheduling | Planned |
 
 ---
 

@@ -310,6 +310,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/realestate/lease-management.component').then(m => m.LeaseManagementComponent)
   },
   {
+    path: 'logistics/fleet',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/logistics/fleet-management.component').then(m => m.FleetManagementComponent)
+  },
+  {
+    path: 'logistics/trips',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/logistics/trip-dispatch.component').then(m => m.TripDispatchComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

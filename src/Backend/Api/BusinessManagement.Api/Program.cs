@@ -27,6 +27,8 @@ using BusinessManagement.Modules.Restaurant;
 using BusinessManagement.Modules.Restaurant.Persistence;
 using BusinessManagement.Modules.RealEstate;
 using BusinessManagement.Modules.RealEstate.Persistence;
+using BusinessManagement.Modules.Logistics;
+using BusinessManagement.Modules.Logistics.Persistence;
 using BusinessManagement.Platform.Audit;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Customization;
@@ -97,6 +99,8 @@ builder.Services.AddDbContext<RestaurantDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<RealEstateDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<LogisticsDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
@@ -120,6 +124,7 @@ builder.Services.AddManufacturingServices();
 builder.Services.AddProfessionalServices();
 builder.Services.AddRestaurantModule();
 builder.Services.AddRealEstateModule();
+builder.Services.AddLogisticsModule();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

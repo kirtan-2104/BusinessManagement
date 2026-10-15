@@ -32,6 +32,9 @@
   <Folder Name="/Modules/RealEstate/">
     <Project Path="Modules/RealEstate/BusinessManagement.Modules.RealEstate/BusinessManagement.Modules.RealEstate.csproj" />
   </Folder>
+  <Folder Name="/Modules/Logistics/">
+    <Project Path="Modules/Logistics/BusinessManagement.Modules.Logistics/BusinessManagement.Modules.Logistics.csproj" />
+  </Folder>
   <Folder Name="/Platform/">
     <Project Path="Platform/BusinessManagement.Platform.Ai/BusinessManagement.Platform.Ai.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Audit/BusinessManagement.Platform.Audit.csproj" />
