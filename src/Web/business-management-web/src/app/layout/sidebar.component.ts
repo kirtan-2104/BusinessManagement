@@ -217,6 +217,18 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Professional Services</span>
+        <a routerLink="/services/projects" routerLinkActive="active" class="nav-item" id="nav-services-projects" (click)="onNavClick()">
+          <span class="nav-icon">💼</span>
+          <span class="nav-text">Project Portfolio</span>
+        </a>
+        <a routerLink="/services/timesheets" routerLinkActive="active" class="nav-item" id="nav-services-timesheets" (click)="onNavClick()">
+          <span class="nav-icon">⏱️</span>
+          <span class="nav-text">Timesheets & Billing</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

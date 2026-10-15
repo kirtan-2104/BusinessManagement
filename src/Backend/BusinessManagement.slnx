@@ -23,6 +23,9 @@
   <Folder Name="/Modules/Manufacturing/">
     <Project Path="Modules/Manufacturing/BusinessManagement.Modules.Manufacturing/BusinessManagement.Modules.Manufacturing.csproj" />
   </Folder>
+  <Folder Name="/Modules/Services/">
+    <Project Path="Modules/Services/BusinessManagement.Modules.Services/BusinessManagement.Modules.Services.csproj" />
+  </Folder>
   <Folder Name="/Platform/">
     <Project Path="Platform/BusinessManagement.Platform.Ai/BusinessManagement.Platform.Ai.csproj" />
     <Project Path="Platform/BusinessManagement.Platform.Audit/BusinessManagement.Platform.Audit.csproj" />

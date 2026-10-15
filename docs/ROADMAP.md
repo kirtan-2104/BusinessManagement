@@ -89,10 +89,10 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 ### Wave 3 — Services and Restaurant/F&B
 *Start: 3–6 months post-MVP*
 
-| Module Set | Key Deliverables |
-|---|---|
-| **Service Business** | Projects, milestones, timesheet, service billing, contracts, expense reimbursement |
-| **Restaurant / F&B** | Table management, KOT, kitchen management, menu/recipe costing, delivery integration |
+| Module Set | Key Deliverables | Status |
+|---|---|---|
+| **Service Business** | Projects, milestones, timesheet, service billing, contracts, expense reimbursement | **DONE** |
+| **Restaurant / F&B** | Table management, KOT, kitchen management, menu/recipe costing, delivery integration | Planned |
 
 ### Wave 4 — Real Estate and Logistics
 *Start: 6–12 months post-MVP*

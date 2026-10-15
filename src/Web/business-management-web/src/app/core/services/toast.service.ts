@@ -49,6 +49,22 @@ export class ToastService {
     return this.show({ type: 'info', title, message, duration });
   }
 
+  success(message: string, title: string = 'Success', duration?: number): string {
+    return this.showSuccess(message, title, duration);
+  }
+
+  error(message: string, title: string = 'Error', duration?: number): string {
+    return this.showError(message, title, duration);
+  }
+
+  warning(message: string, title: string = 'Warning', duration?: number): string {
+    return this.showWarning(message, title, duration);
+  }
+
+  info(message: string, title: string = 'Information', duration?: number): string {
+    return this.showInfo(message, title, duration);
+  }
+
   remove(id: string): void {
     this._toasts.update(current => current.filter(t => t.id !== id));
   }

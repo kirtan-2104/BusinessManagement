@@ -280,6 +280,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/manufacturing/production-orders.component').then(m => m.ProductionOrdersComponent)
   },
   {
+    path: 'services/projects',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/services/project-portfolio.component').then(m => m.ProjectPortfolioComponent)
+  },
+  {
+    path: 'services/timesheets',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/services/timesheet-management.component').then(m => m.TimesheetManagementComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

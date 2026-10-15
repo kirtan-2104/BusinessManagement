@@ -35,6 +35,7 @@
     <ProjectReference Include="..\..\Modules\Trading\BusinessManagement.Modules.Payment\BusinessManagement.Modules.Payment.csproj" />
     <ProjectReference Include="..\..\Modules\Retail\BusinessManagement.Modules.Retail\BusinessManagement.Modules.Retail.csproj" />
     <ProjectReference Include="..\..\Modules\Manufacturing\BusinessManagement.Modules.Manufacturing\BusinessManagement.Modules.Manufacturing.csproj" />
+    <ProjectReference Include="..\..\Modules\Services\BusinessManagement.Modules.Services\BusinessManagement.Modules.Services.csproj" />
     <ProjectReference Include="..\..\Reporting\BusinessManagement.Reporting\BusinessManagement.Reporting.csproj" />
   </ItemGroup>
 
