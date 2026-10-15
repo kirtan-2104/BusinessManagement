@@ -265,6 +265,18 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Agriculture & Commodities</span>
+        <a routerLink="/agriculture/procurement" routerLinkActive="active" class="nav-item" id="nav-agri-procurement" (click)="onNavClick()">
+          <span class="nav-icon">🌾</span>
+          <span class="nav-text">Procurement & Mandi</span>
+        </a>
+        <a routerLink="/agriculture/storage" routerLinkActive="active" class="nav-item" id="nav-agri-storage" (click)="onNavClick()">
+          <span class="nav-icon">🏬</span>
+          <span class="nav-text">Silos & Cold Storage</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

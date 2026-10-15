@@ -320,6 +320,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/logistics/trip-dispatch.component').then(m => m.TripDispatchComponent)
   },
   {
+    path: 'agriculture/procurement',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/agriculture/commodity-procurement.component').then(m => m.CommodityProcurementComponent)
+  },
+  {
+    path: 'agriculture/storage',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/agriculture/cold-storage.component').then(m => m.ColdStorageComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'
