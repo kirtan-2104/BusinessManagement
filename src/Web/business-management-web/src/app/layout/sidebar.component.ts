@@ -229,6 +229,18 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Restaurant & F&B</span>
+        <a routerLink="/restaurant/floor-plan" routerLinkActive="active" class="nav-item" id="nav-restaurant-floor-plan" (click)="onNavClick()">
+          <span class="nav-icon">🍽️</span>
+          <span class="nav-text">Floor Plan & POS</span>
+        </a>
+        <a routerLink="/restaurant/kds" routerLinkActive="active" class="nav-item" id="nav-restaurant-kds" (click)="onNavClick()">
+          <span class="nav-icon">👨‍🍳</span>
+          <span class="nav-text">Kitchen Display (KDS)</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

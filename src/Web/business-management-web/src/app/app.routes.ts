@@ -290,6 +290,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/services/timesheet-management.component').then(m => m.TimesheetManagementComponent)
   },
   {
+    path: 'restaurant/floor-plan',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/restaurant/floor-plan-pos.component').then(m => m.FloorPlanPosComponent)
+  },
+  {
+    path: 'restaurant/kds',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/restaurant/kitchen-display.component').then(m => m.KitchenDisplayComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

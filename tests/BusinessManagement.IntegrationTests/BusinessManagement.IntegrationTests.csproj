@@ -39,6 +39,7 @@
     <ProjectReference Include="..\..\src\Backend\Modules\Retail\BusinessManagement.Modules.Retail\BusinessManagement.Modules.Retail.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Manufacturing\BusinessManagement.Modules.Manufacturing\BusinessManagement.Modules.Manufacturing.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Services\BusinessManagement.Modules.Services\BusinessManagement.Modules.Services.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Restaurant\BusinessManagement.Modules.Restaurant\BusinessManagement.Modules.Restaurant.csproj" />
   </ItemGroup>
 
 </Project>

@@ -92,7 +92,7 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 | Module Set | Key Deliverables | Status |
 |---|---|---|
 | **Service Business** | Projects, milestones, timesheet, service billing, contracts, expense reimbursement | **DONE** |
-| **Restaurant / F&B** | Table management, KOT, kitchen management, menu/recipe costing, delivery integration | Planned |
+| **Restaurant / F&B** | Table management, KOT, kitchen management, menu/recipe costing, delivery integration | **DONE** |
 
 ### Wave 4 — Real Estate and Logistics
 *Start: 6–12 months post-MVP*
