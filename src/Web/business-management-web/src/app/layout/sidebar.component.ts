@@ -241,6 +241,18 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Real Estate & Properties</span>
+        <a routerLink="/realestate/properties" routerLinkActive="active" class="nav-item" id="nav-realestate-properties" (click)="onNavClick()">
+          <span class="nav-icon">🏢</span>
+          <span class="nav-text">Property Portfolio</span>
+        </a>
+        <a routerLink="/realestate/leases" routerLinkActive="active" class="nav-item" id="nav-realestate-leases" (click)="onNavClick()">
+          <span class="nav-icon">📜</span>
+          <span class="nav-text">Leases & Rent Roll</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

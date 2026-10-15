@@ -300,6 +300,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/restaurant/kitchen-display.component').then(m => m.KitchenDisplayComponent)
   },
   {
+    path: 'realestate/properties',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/realestate/property-portfolio.component').then(m => m.PropertyPortfolioComponent)
+  },
+  {
+    path: 'realestate/leases',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/realestate/lease-management.component').then(m => m.LeaseManagementComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

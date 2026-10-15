@@ -97,10 +97,10 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 ### Wave 4 — Real Estate and Logistics
 *Start: 6–12 months post-MVP*
 
-| Module Set | Key Deliverables |
-|---|---|
-| **Real Estate** | Property master, leases, rent schedules, maintenance, utility billing |
-| **Logistics / Transport** | Fleet, driver, trip management, freight billing, fuel/maintenance, POD |
+| Module Set | Key Deliverables | Status |
+|---|---|---|
+| **Real Estate** | Property master, leases, rent schedules, maintenance, utility billing | **DONE** |
+| **Logistics / Transport** | Fleet, driver, trip management, freight billing, fuel/maintenance, POD | Planned |
 
 ### Wave 5 — Agriculture, Import/Export, Payroll, Assets
 *Start: 12+ months post-MVP*
