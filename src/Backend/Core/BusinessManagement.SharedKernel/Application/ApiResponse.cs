@@ -21,6 +21,8 @@ public class ApiResponse<T>
 
     public static ApiResponse<T> SuccessResponse(T data, PaginationMeta? meta = null) => Ok(data, meta);
 
+    public static ApiResponse<T> Fail(string message) => Fail("ERROR", message);
+
     public static ApiResponse<T> Fail(string code, string message, string? field = null) => new()
     {
         Success = false,
@@ -57,6 +59,8 @@ public class ApiResponse
     };
 
     public static ApiResponse SuccessResponse(object? data = null) => Ok(data);
+
+    public static ApiResponse Fail(string message) => Fail("ERROR", message);
 
     public static ApiResponse Fail(string code, string message, string? field = null) => new()
     {

@@ -15,6 +15,7 @@ public class TenantContext : ITenantContext
     public BusinessType BusinessType { get; private set; } = BusinessType.Trading;
     public string CurrencyCode { get; private set; } = "INR";
     public bool IsActive { get; private set; } = true;
+    public string? CurrentUserId { get; private set; }
 
     private readonly HashSet<string> _activeModules = new(StringComparer.OrdinalIgnoreCase);
 
@@ -23,6 +24,10 @@ public class TenantContext : ITenantContext
         var user = httpContextAccessor.HttpContext?.User;
         if (user?.Identity?.IsAuthenticated == true)
         {
+            CurrentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                         ?? user.FindFirst("sub")?.Value
+                         ?? user.FindFirst(ClaimTypes.Name)?.Value;
+
             var tenantIdClaim = user.FindFirst("tenant_id")?.Value
                                 ?? user.FindFirst("TenantId")?.Value;
 

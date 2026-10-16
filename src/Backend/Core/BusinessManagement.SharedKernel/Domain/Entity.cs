@@ -42,3 +42,13 @@ public abstract class Entity<TId> where TId : notnull
     public static bool operator !=(Entity<TId>? left, Entity<TId>? right) =>
         !(left == right);
 }
+
+/// <summary>
+/// Convenient base class for standard Guid-keyed entities.
+/// </summary>
+public abstract class BaseEntity : Entity<Guid>
+{
+    protected BaseEntity() : base(Guid.NewGuid()) { }
+    protected BaseEntity(Guid id) : base(id == Guid.Empty ? Guid.NewGuid() : id) { }
+}
+

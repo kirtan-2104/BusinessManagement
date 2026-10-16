@@ -40,6 +40,9 @@
     <ProjectReference Include="..\..\Modules\RealEstate\BusinessManagement.Modules.RealEstate\BusinessManagement.Modules.RealEstate.csproj" />
     <ProjectReference Include="..\..\Modules\Logistics\BusinessManagement.Modules.Logistics\BusinessManagement.Modules.Logistics.csproj" />
     <ProjectReference Include="..\..\Modules\Agriculture\BusinessManagement.Modules.Agriculture\BusinessManagement.Modules.Agriculture.csproj" />
+    <ProjectReference Include="..\..\Modules\Trade\BusinessManagement.Modules.Trade\BusinessManagement.Modules.Trade.csproj" />
+    <ProjectReference Include="..\..\Modules\Payroll\BusinessManagement.Modules.Payroll\BusinessManagement.Modules.Payroll.csproj" />
+    <ProjectReference Include="..\..\Modules\AssetManagement\BusinessManagement.Modules.AssetManagement\BusinessManagement.Modules.AssetManagement.csproj" />
     <ProjectReference Include="..\..\Reporting\BusinessManagement.Reporting\BusinessManagement.Reporting.csproj" />
   </ItemGroup>
 

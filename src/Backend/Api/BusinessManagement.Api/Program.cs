@@ -31,6 +31,12 @@ using BusinessManagement.Modules.Logistics;
 using BusinessManagement.Modules.Logistics.Persistence;
 using BusinessManagement.Modules.Agriculture;
 using BusinessManagement.Modules.Agriculture.Persistence;
+using BusinessManagement.Modules.Trade;
+using BusinessManagement.Modules.Trade.Persistence;
+using BusinessManagement.Modules.Payroll;
+using BusinessManagement.Modules.Payroll.Persistence;
+using BusinessManagement.Modules.AssetManagement;
+using BusinessManagement.Modules.AssetManagement.Persistence;
 using BusinessManagement.Platform.Audit;
 using BusinessManagement.Platform.Audit.Persistence;
 using BusinessManagement.Platform.Customization;
@@ -105,6 +111,12 @@ builder.Services.AddDbContext<LogisticsDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
 builder.Services.AddDbContext<AgricultureDbContext>(options =>
     options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<TradeDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<PayrollDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
+builder.Services.AddDbContext<AssetManagementDbContext>(options =>
+    options.UseSqlServer(defaultConnectionString));
 
 // Module & Platform Services
 builder.Services.AddIdentityPlatform(builder.Configuration);
@@ -130,6 +142,9 @@ builder.Services.AddRestaurantModule();
 builder.Services.AddRealEstateModule();
 builder.Services.AddLogisticsModule();
 builder.Services.AddAgricultureModule();
+builder.Services.AddTradeModule();
+builder.Services.AddPayrollModule();
+builder.Services.AddAssetManagementModule();
 
 // JWT Authentication Configuration
 var jwtOptions = new JwtOptions();

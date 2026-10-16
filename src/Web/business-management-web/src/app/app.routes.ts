@@ -330,6 +330,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/agriculture/cold-storage.component').then(m => m.ColdStorageComponent)
   },
   {
+    path: 'payroll',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/payroll/payroll-management.component').then(m => m.PayrollManagementComponent)
+  },
+  {
+    path: 'assets',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/assetmanagement/asset-management.component').then(m => m.AssetManagementComponent)
+  },
+  {
     path: '',
     pathMatch: 'full',
     redirectTo: 'dashboard'

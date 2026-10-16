@@ -277,6 +277,22 @@ import { SidebarService } from '../core/services/sidebar.service';
         </a>
       </div>
 
+      <div class="sidebar-section">
+        <span class="section-label">Payroll & HR</span>
+        <a routerLink="/payroll" routerLinkActive="active" class="nav-item" id="nav-payroll" (click)="onNavClick()">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">Payroll & Leaves</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="section-label">Fixed Assets</span>
+        <a routerLink="/assets" routerLinkActive="active" class="nav-item" id="nav-assets" (click)="onNavClick()">
+          <span class="nav-icon">🏢</span>
+          <span class="nav-text">Asset Register & Depr</span>
+        </a>
+      </div>
+
       @if (canViewPayments() || canViewReceivables() || canViewPayables() || canViewExpenses()) {
         <div class="sidebar-section">
           <span class="section-label">Finance & Settlements</span>

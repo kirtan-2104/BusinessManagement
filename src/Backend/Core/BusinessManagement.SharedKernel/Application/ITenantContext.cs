@@ -13,4 +13,5 @@ public interface ITenantContext
     string CurrencyCode { get; }
     bool IsActive { get; }
     bool IsModuleActive(string moduleCode);
+    string? CurrentUserId => null;
 }

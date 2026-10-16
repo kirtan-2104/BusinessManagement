@@ -43,6 +43,7 @@
     <ProjectReference Include="..\..\src\Backend\Modules\RealEstate\BusinessManagement.Modules.RealEstate\BusinessManagement.Modules.RealEstate.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Logistics\BusinessManagement.Modules.Logistics\BusinessManagement.Modules.Logistics.csproj" />
     <ProjectReference Include="..\..\src\Backend\Modules\Agriculture\BusinessManagement.Modules.Agriculture\BusinessManagement.Modules.Agriculture.csproj" />
+    <ProjectReference Include="..\..\src\Backend\Modules\Trade\BusinessManagement.Modules.Trade\BusinessManagement.Modules.Trade.csproj" />
   </ItemGroup>
 
 </Project>

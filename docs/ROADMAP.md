@@ -107,10 +107,10 @@ Retail/POS, Manufacturing, Services, Restaurant, Real Estate, Logistics, Agricul
 
 | Module Set | Key Deliverables | Status |
 |---|---|---|
-| **Agriculture / Commodity** | Season management, commodity pricing, lot tracking, cold storage | Planned |
-| **Import / Export** | LC management, customs/duty, shipping, forex, port tracking | Planned |
-| **Payroll** | Employee master, salary structure, attendance, statutory compliance (PF/ESI/TDS) | Planned |
-| **Asset Management** | Asset register, depreciation, disposal, maintenance scheduling | Planned |
+| **Agriculture / Commodity** | Season management, commodity pricing, lot tracking, cold storage | **DONE** |
+| **Import / Export** | LC management, customs/duty, shipping, forex, port tracking | **DONE** |
+| **Payroll** | Employee master, salary structure, attendance, statutory compliance (PF/ESI/TDS) | **DONE** |
+| **Asset Management** | Asset register, depreciation, disposal, maintenance scheduling | **DONE** |
 
 ---
 
